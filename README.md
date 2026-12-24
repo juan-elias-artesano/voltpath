@@ -57,7 +57,7 @@ VoltPath may contain affiliate or partner links. Recommendations are based on te
 ## 📬 Contact
 
 - Website: *(coming soon)*
-- GitHub: [@your-username](https://github.com/your-username)
+- GitHub: [@juan-elias-artesano](https://github.com/juan-elias-artesano)
 
 ---
 
