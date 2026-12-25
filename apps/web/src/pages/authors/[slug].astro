@@ -1,0 +1,77 @@
+---
+import { getCollection } from "astro:content";
+
+import ArticleCard from "../../components/ArticleCard.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import { AUTHORS, getAuthor } from "../../data/authors";
+import { getPublishedArticles } from "../../lib/content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+  return AUTHORS.map((author) => ({ params: { slug: author.slug } }));
+}
+
+const author = getAuthor(Astro.params.slug ?? "") ?? AUTHORS[0]!;
+const articles = getPublishedArticles(await getCollection("articles")).filter(
+  (entry) => entry.data.author === author.slug
+);
+---
+
+<BaseLayout
+  title={author.name}
+  description={author.shortBio}
+  jsonLd={[
+    {
+      "@type": "ProfilePage",
+      mainEntity: {
+        "@type": "Organization",
+        name: author.name,
+        url: new URL(`/authors/${author.slug}/`, Astro.site ?? new URL("http://localhost:4321")).toString(),
+        description: author.shortBio
+      }
+    }
+  ]}
+>
+  <header class="shell page-intro">
+    <div class="page-intro__inner">
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Authors", href: "/about/" }, { label: author.name }]} />
+      <p class="eyebrow">Editorial identity</p>
+      <h1 class="page-title">{author.name}</h1>
+      <p class="lead">{author.role}</p>
+    </div>
+  </header>
+  <section class="shell article-layout">
+    <div class="prose">
+      <p>{author.bio}</p>
+      <h2>What this identity means</h2>
+      <p>
+        VoltPath Editorial is a transparent house identity, not a claim that one named
+        person has personally installed or tested every product discussed. We use
+        official guidance, manufacturer documentation and explicit calculations, and we
+        point out when a question needs a qualified installer or electrician.
+      </p>
+      <p>
+        Our <a href="/editorial-policy/">editorial policy</a> explains how we handle
+        sources, estimates, AI-assisted drafts and corrections. You can see how we
+        approach commercial relationships in the
+        <a href="/affiliate-disclosure/">affiliate disclosure</a>.
+      </p>
+    </div>
+    <aside class="article-aside" aria-label="Author links">
+      <h2>VoltPath</h2>
+      <p>Independent, UK-first guidance — pre-launch edition.</p>
+      <a href="/about/">About VoltPath</a><br />
+      <a href="/contact/">Contact and corrections</a>
+    </aside>
+  </section>
+  {
+    articles.length > 0 ? (
+      <section class="shell section" aria-label={`Guides by ${author.name}`}>
+        <h2 class="section-title" style="font-size:clamp(2rem,3vw,2.8rem)">Guides by {author.name}</h2>
+        <div class="stories-grid">
+          {articles.map((entry) => <ArticleCard entry={entry} />)}
+        </div>
+      </section>
+    ) : null
+  }
+</BaseLayout>

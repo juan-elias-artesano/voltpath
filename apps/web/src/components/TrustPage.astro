@@ -1,0 +1,45 @@
+---
+import type { PageFrontmatter } from "@voltpath/content-model";
+
+import { formatDate } from "../lib/content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "./Breadcrumbs.astro";
+
+interface Props {
+  entry: {
+    id: string;
+    data: PageFrontmatter;
+  };
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+---
+
+<BaseLayout
+  title={data.seo?.title ?? data.title}
+  description={data.seo?.description ?? data.description}
+  canonical={data.seo?.canonical}
+  noindex={data.seo?.noindex}
+>
+  <header class="shell page-intro">
+    <div class="page-intro__inner">
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: data.title }]} />
+      <p class="eyebrow">VoltPath</p>
+      <h1 class="page-title">{data.title}</h1>
+      <p class="lead">{data.description}</p>
+      {
+        data.updatedAt ? (
+          <p class="small muted" style="margin-top:1rem">
+            Last updated <time datetime={data.updatedAt}>{formatDate(data.updatedAt)}</time>
+          </p>
+        ) : null
+      }
+    </div>
+  </header>
+  <section class="shell trust-content">
+    <div class="prose">
+      <slot />
+    </div>
+  </section>
+</BaseLayout>

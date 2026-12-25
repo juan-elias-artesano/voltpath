@@ -1,0 +1,80 @@
+---
+import type { ArticleFrontmatter, TOPICS } from "@voltpath/content-model";
+
+import { absoluteUrl } from "../lib/url";
+import { getArticlesByTopic } from "../lib/content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ArticleCard from "./ArticleCard.astro";
+import Breadcrumbs from "./Breadcrumbs.astro";
+
+type Topic = (typeof TOPICS)[number];
+
+interface Props {
+  topic: Topic;
+  entries: { id: string; data: ArticleFrontmatter; body?: string }[];
+}
+
+const { topic, entries } = Astro.props;
+const articles = getArticlesByTopic(entries, topic.slug);
+const site = Astro.site ?? new URL("http://localhost:4321");
+const topicUrl = absoluteUrl(`/${topic.slug}/`, site);
+const topicColor = {
+  solar: "#eed69b",
+  "battery-storage": "#e3b797",
+  "backup-power": "#b9d7d6",
+  "energy-efficiency": "#c9e0b1"
+}[topic.slug];
+---
+
+<BaseLayout
+  title={`${topic.name} guides for UK homes`}
+  description={topic.description}
+  jsonLd={[
+    {
+      "@type": "CollectionPage",
+      name: `${topic.name} guides`,
+      description: topic.description,
+      url: topicUrl,
+      inLanguage: "en-GB"
+    }
+  ]}
+>
+  <section class="shell page-intro topic-hero">
+    <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: topic.name }]} />
+    <div class="topic-hero__grid">
+      <div>
+        <div class="topic-hero__rule" style={`--topic-accent: ${topicColor}`}></div>
+        <p class="eyebrow eyebrow--plain">Topic hub</p>
+        <h1 class="page-title">{topic.name}</h1>
+        <p class="lead">{topic.description}</p>
+      </div>
+      <div class="topic-hero__note">
+        <p>
+          {topic.slug === "solar"
+            ? "Start with generation and self-consumption, then test how tariffs change the payback arithmetic."
+            : topic.slug === "battery-storage"
+              ? "Read the datasheet before the sales call: usable energy, power and efficiency matter more than one headline number."
+              : topic.slug === "backup-power"
+                ? "Decide what must stay on, for how long, and how the system will be connected safely."
+                : "Shrink avoidable demand first. It often improves every later decision about generation and storage."}
+        </p>
+        <a class="text-link" href="/tools/">Try the calculators <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell listing-section" aria-label={`${topic.name} guides`}>
+    {
+      articles.length > 0 ? (
+        <div class="stories-grid">
+          {articles.map((entry) => <ArticleCard entry={entry} />)}
+        </div>
+      ) : (
+        <div class="empty-panel">
+          There are no published guides in this topic yet. <a href="/guides/">Browse all guides</a> or
+          start with the <a href="/tools/">calculators</a>.
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>

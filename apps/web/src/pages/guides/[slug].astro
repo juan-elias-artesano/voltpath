@@ -1,0 +1,65 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import { getTopic } from "@voltpath/content-model";
+
+import ArticleLayout from "../../components/ArticleLayout.astro";
+import { articleHref, getPublishedArticles, readingTime } from "../../lib/content";
+import { absoluteUrl } from "../../lib/url";
+
+export async function getStaticPaths() {
+  const entries = getPublishedArticles(await getCollection("articles"));
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: CollectionEntry<"articles">;
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const { data } = entry;
+const topic = getTopic(data.topic);
+const site = Astro.site ?? new URL("http://localhost:4321");
+const canonical = absoluteUrl(articleHref(entry.id), site);
+const imageUrl = data.image?.src ? absoluteUrl(data.image.src, site) : absoluteUrl("/og-default.png", site);
+const authorName = "VoltPath Editorial";
+const authorUrl = absoluteUrl("/authors/voltpath-editorial/", site);
+
+const jsonLd = [
+  {
+    "@type": "BlogPosting",
+    headline: data.title,
+    description: data.description,
+    datePublished: data.publishedAt,
+    dateModified: data.updatedAt ?? data.publishedAt,
+    mainEntityOfPage: canonical,
+    url: canonical,
+    image: imageUrl,
+    inLanguage: "en-GB",
+    author: { "@type": "Organization", name: authorName, url: authorUrl },
+    publisher: {
+      "@type": "Organization",
+      name: "VoltPath Editorial",
+      logo: { "@type": "ImageObject", url: absoluteUrl("/favicon.svg", site) }
+    },
+    about: topic?.name
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/", site) },
+      { "@type": "ListItem", position: 2, name: topic?.name ?? "Guides", item: absoluteUrl(`/${data.topic}/`, site) },
+      { "@type": "ListItem", position: 3, name: data.title, item: canonical }
+    ]
+  }
+];
+---
+
+<ArticleLayout
+  entry={entry}
+  readingMinutes={readingTime(entry.body ?? "")}
+  headings={headings}
+  jsonLd={jsonLd}
+>
+  <Content />
+</ArticleLayout>

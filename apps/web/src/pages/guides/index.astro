@@ -1,0 +1,33 @@
+---
+import { getCollection } from "astro:content";
+
+import ArticleCard from "../../components/ArticleCard.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import { getPublishedArticles } from "../../lib/content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const articles = getPublishedArticles(await getCollection("articles"));
+---
+
+<BaseLayout
+  title="Guides"
+  description="Practical UK guides to home solar, battery storage, backup power and energy efficiency — with inputs, limits and worked examples made clear."
+>
+  <header class="shell page-intro">
+    <div class="page-intro__inner">
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Guides" }]} />
+      <p class="eyebrow">The guide library</p>
+      <h1 class="page-title">Understand the system before you choose the kit.</h1>
+      <p class="lead">
+        Practical explainers for UK homes — written to make the assumptions, trade-offs
+        and next questions visible.
+      </p>
+    </div>
+  </header>
+
+  <section class="shell listing-section" aria-label="All guides">
+    <div class="stories-grid">
+      {articles.map((entry) => <ArticleCard entry={entry} />)}
+    </div>
+  </section>
+</BaseLayout>

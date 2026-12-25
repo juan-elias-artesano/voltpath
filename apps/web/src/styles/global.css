@@ -1533,6 +1533,28 @@ h3 {
   border-top: 1px solid var(--line);
 }
 
+.article-aside .toc-list {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.article-aside .toc-list a {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+  font-weight: 650;
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.article-aside .toc-list a:hover {
+  color: var(--green);
+  text-decoration: underline;
+}
+
 .article-footer {
   margin-top: 3rem;
   padding-top: 1.5rem;

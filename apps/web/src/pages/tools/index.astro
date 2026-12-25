@@ -1,0 +1,69 @@
+---
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import ToolCard from "../../components/ToolCard.astro";
+import { TOOLS } from "../../data/tools";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Home energy calculators"
+  description="Free UK-focused calculators for home battery runtime, backup battery sizing, and simple solar savings and payback. Inputs stay in your browser."
+>
+  <header class="shell page-intro">
+    <div class="page-intro__inner">
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Calculators" }]} />
+      <p class="eyebrow">Free tools</p>
+      <h1 class="page-title">Put a number on it — with the assumptions still attached.</h1>
+      <p class="lead">
+        These calculators are deliberately plain: you enter the values, the arithmetic
+        is shown, and nothing is sent to a server. They estimate; they do not replace a
+        qualified survey or a manufacturer's installation instructions.
+      </p>
+    </div>
+  </header>
+
+  <section class="shell listing-section" aria-label="Available calculators">
+    <div class="tools-grid">
+      {TOOLS.map((tool) => <ToolCard tool={tool} />)}
+    </div>
+  </section>
+
+  <section class="shell section">
+    <div class="trust-band on-dark">
+      <div class="trust-band__copy">
+        <p class="eyebrow">Using these tools well</p>
+        <h2 class="section-title">A result is a starting point, not a quotation.</h2>
+        <p>
+          Change one input at a time to see what drives the answer. Then take the
+          assumptions to a qualified installer and ask them to test those numbers
+          against a real survey.
+        </p>
+      </div>
+      <div class="trust-band__list">
+        <ol>
+          <li>
+            <span>01</span>
+            <div>
+              <strong>Use your own tariff</strong>
+              <p>Rates vary by supplier, tariff, region and time. The default examples are not live prices.</p>
+            </div>
+          </li>
+          <li>
+            <span>02</span>
+            <div>
+              <strong>Treat output as an estimate</strong>
+              <p>Real performance depends on loads, weather, wiring, controls and usage.</p>
+            </div>
+          </li>
+          <li>
+            <span>03</span>
+            <div>
+              <strong>No data leaves this page</strong>
+              <p>Calculations run in your browser. There is no account, tracking or saved input.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,99 @@
+---
+import { getTopic, type ArticleFrontmatter } from "@voltpath/content-model";
+
+import { AUTHORS } from "../data/authors";
+import { formatDate } from "../lib/content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "./Breadcrumbs.astro";
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  entry: {
+    id: string;
+    data: ArticleFrontmatter;
+  };
+  readingMinutes: number;
+  headings: Heading[];
+  jsonLd: Record<string, unknown>[];
+}
+
+const { entry, readingMinutes, headings, jsonLd } = Astro.props;
+const { data } = entry;
+const topic = getTopic(data.topic);
+const author = AUTHORS.find((item) => item.slug === data.author) ?? AUTHORS[0]!;
+const toc = headings.filter((heading) => heading.depth === 2);
+const description = data.seo?.description ?? data.description;
+const title = data.seo?.title ?? data.title;
+const publishedLabel = formatDate(data.publishedAt);
+const updatedLabel = data.updatedAt ? formatDate(data.updatedAt) : undefined;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  type="article"
+  image={data.image?.src}
+  imageAlt={data.image?.alt}
+  canonical={data.seo?.canonical}
+  noindex={data.seo?.noindex}
+  publishedTime={`${data.publishedAt}T00:00:00.000Z`}
+  modifiedTime={data.updatedAt ? `${data.updatedAt}T00:00:00.000Z` : undefined}
+  jsonLd={jsonLd}
+>
+  <article>
+    <header class="shell article-header">
+      <div class="article-header__inner">
+        <Breadcrumbs
+          items={[
+            { label: "Home", href: "/" },
+            { label: topic?.shortName ?? "Guides", href: `/${data.topic}/` },
+            { label: data.title }
+          ]}
+        />
+        <p class="eyebrow">{topic?.name ?? "Guide"}</p>
+        <h1>{data.title}</h1>
+        <p class="article-header__description">{data.description}</p>
+        <div class="article-header__meta">
+          <span>By <a href={`/authors/${author.slug}/`}>{author.name}</a></span>
+          <span><time datetime={data.publishedAt}>{publishedLabel}</time></span>
+          <span>{readingMinutes} min read</span>
+          {updatedLabel ? <span>Updated <time datetime={data.updatedAt}>{updatedLabel}</time></span> : null}
+        </div>
+      </div>
+    </header>
+
+    <div class="shell article-layout">
+      <div class="prose">
+        <slot />
+      </div>
+      <aside class="article-aside" aria-label="Guide information">
+        {
+          toc.length > 1 ? (
+            <>
+              <h2>In this guide</h2>
+              <nav aria-label="On this page">
+                <ul class="toc-list">
+                  {toc.map((heading) => (
+                    <li><a href={`#${heading.slug}`}>{heading.text}</a></li>
+                  ))}
+                </ul>
+              </nav>
+              <hr />
+            </>
+          ) : null
+        }
+        <h2>How we write</h2>
+        <p>
+          Plain-English guidance with assumptions made visible. This is general
+          information, not a quote or installation design.
+        </p>
+        <a href="/editorial-policy/">Read our editorial policy</a>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>

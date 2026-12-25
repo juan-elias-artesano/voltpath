@@ -1,13 +1,25 @@
 ---
+import { getCollection } from "astro:content";
 import { TOPICS } from "@voltpath/content-model";
 
+import ArticleCard from "../components/ArticleCard.astro";
 import EnergyDiagram from "../components/EnergyDiagram.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import ToolCard from "../components/ToolCard.astro";
 import TopicCard from "../components/TopicCard.astro";
 import { SITE } from "../data/site";
 import { TOOLS } from "../data/tools";
+import { getPublishedArticles } from "../lib/content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const published = getPublishedArticles(await getCollection("articles"));
+const selected = [...published]
+  .sort(
+    (a, b) =>
+      Number(b.data.featured) - Number(a.data.featured) ||
+      b.data.publishedAt.localeCompare(a.data.publishedAt)
+  )
+  .slice(0, 3);
 ---
 
 <BaseLayout title="Home energy decisions that add up" description={SITE.description}>
@@ -101,6 +113,25 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       {TOPICS.map((topic, index) => <TopicCard topic={topic} index={index} />)}
     </div>
   </section>
+
+  {
+    selected.length > 0 ? (
+      <section class="shell section" aria-labelledby="guides-title">
+        <SectionHeading
+          eyebrow="From the editorial desk"
+          title="Start with a <em>better question.</em>"
+          linkHref="/guides/"
+          linkLabel="All guides"
+        >
+          Practical explainers for the decisions that come before a solar, battery or
+          backup quote.
+        </SectionHeading>
+        <div class="stories-grid">
+          {selected.map((entry) => <ArticleCard entry={entry} />)}
+        </div>
+      </section>
+    ) : null
+  }
 
   <section class="shell">
     <div class="trust-band on-dark">

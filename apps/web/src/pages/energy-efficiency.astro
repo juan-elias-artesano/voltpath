@@ -1,0 +1,11 @@
+---
+import { getCollection } from "astro:content";
+import { TOPICS } from "@voltpath/content-model";
+
+import TopicHub from "../components/TopicHub.astro";
+
+const topic = TOPICS.find((item) => item.slug === "energy-efficiency")!;
+const entries = await getCollection("articles");
+---
+
+<TopicHub topic={topic} entries={entries} />
