@@ -98,14 +98,15 @@ function handleSubmit(event: SubmitEvent): void {
       loadW: readNumber(form, "loadW")
     });
     if (!result.ok) return showErrors(form, result.errors), setResult(root, "error");
+    const number = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 1 });
     setResult(
       root,
       "ok",
       { value: formatHours(result.value.runtimeHours), label: "Estimated runtime at this average load" },
       {
         usable: formatKwh(result.value.usableAcKwh),
-        hours: formatHours(result.value.runtimeHours),
-        days: formatHours(result.value.runtimeDays * 24)
+        hours: `${number.format(result.value.runtimeHours)} hours`,
+        days: `${number.format(result.value.runtimeDays)} days`
       }
     );
     return;
