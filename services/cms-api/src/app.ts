@@ -1,25 +1,23 @@
 import { Hono } from "hono";
 import { getCookie, setCookie } from "hono/cookie";
+import { ZodError } from "zod";
 
+import type { AppContext } from "./app-context";
 import type { AppDependencies } from "./dependencies";
 import { devAuthEnabled, fixtureModeEnabled, repoSlug } from "./env";
+import { AppError, errorBody, validationFields } from "./lib/errors";
 import {
   createSessionToken,
-  parseCookies,
   sessionFromRequest,
   SESSION_COOKIE,
   SESSION_TTL_SECONDS,
-  type SessionUser
 } from "./lib/session";
+import { registerContentRoutes } from "./routes/content";
+import { registerMediaRoutes } from "./routes/media";
+import { registerSiteFilesRoutes } from "./routes/site-files";
 
 const STATE_COOKIE = "vp_oauth_state";
 const STATE_TTL_SECONDS = 10 * 60;
-
-type AppContext = { Variables: { user: SessionUser | null } };
-
-function errorBody(code: string, message: string, fields?: Record<string, string>) {
-  return { error: { code, message, ...(fields ? { fields } : {}) } };
-}
 
 function githubOAuthConfig(env: AppDependencies["env"]) {
   const clientId = env.GITHUB_CLIENT_ID;
@@ -204,6 +202,10 @@ export function createApp(deps: AppDependencies): Hono<AppContext> {
     return c.json({ ok: true });
   });
 
+  registerContentRoutes(app, deps);
+  registerSiteFilesRoutes(app, deps);
+  registerMediaRoutes(app, deps);
+
   app.notFound((c) => {
     if (c.req.path.startsWith("/api/")) {
       return c.json(errorBody("not_found", "That API route does not exist."), 404);
@@ -212,12 +214,20 @@ export function createApp(deps: AppDependencies): Hono<AppContext> {
   });
 
   app.onError((error, c) => {
-    console.error("Unhandled CMS error", error instanceof Error ? error.message : "unknown error");
+    if (error instanceof AppError) {
+      return c.json(errorBody(error.code, error.message), error.status as 400);
+    }
+    if (error instanceof ZodError) {
+      return c.json(
+        errorBody("validation_error", "Check the highlighted fields and try again.", validationFields(error)),
+        422
+      );
+    }
+    console.error("Unhandled CMS error", error instanceof Error ? error.name : "unknown error");
     return c.json(errorBody("internal_error", "The server could not complete that request."), 500);
   });
 
   return app;
 }
 
-export { errorBody, parseCookies };
 export type { AppDependencies } from "./dependencies";
