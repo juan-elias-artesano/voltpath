@@ -494,6 +494,11 @@ h3 {
   text-decoration: underline;
 }
 
+.topbar-pre-launch {
+  color: var(--faint);
+  letter-spacing: 0.05em;
+}
+
 .admin-content {
   width: min(100%, 74rem);
   padding: clamp(1.4rem, 4vw, 3rem);

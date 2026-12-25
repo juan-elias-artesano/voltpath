@@ -36,6 +36,7 @@ interface Props {
 export function AppShell({ user, path, onSignedOut, children }: Props) {
   const [signingOut, setSigningOut] = useState(false);
   const [signOutError, setSignOutError] = useState("");
+  const publicSiteUrl = import.meta.env.VITE_PUBLIC_SITE_URL as string | undefined;
 
   async function signOut() {
     setSigningOut(true);
@@ -90,9 +91,13 @@ export function AppShell({ user, path, onSignedOut, children }: Props) {
       <div class="admin-main">
         <header class="admin-topbar">
           <span>VoltPath publishing desk</span>
-          <a href="/" target="_blank" rel="noreferrer" class="topbar-view-site">
-            View site <span aria-hidden="true">↗</span>
-          </a>
+          {publicSiteUrl ? (
+            <a href={publicSiteUrl} target="_blank" rel="noreferrer" class="topbar-view-site">
+              View site <span aria-hidden="true">↗</span>
+            </a>
+          ) : (
+            <span class="topbar-pre-launch">Public site: awaiting domain</span>
+          )}
         </header>
         <main class="admin-content">{children}</main>
       </div>
