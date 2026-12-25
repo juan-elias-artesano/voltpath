@@ -184,6 +184,7 @@ This is a build-time setting only; there is no secret involved.
 7. Visit `https://voltpath.co.uk/robots.txt` and `/sitemap-index.xml`; confirm they use the production domain.
 8. Upload a small test image in admin, then open the returned `https://media.voltpath.co.uk/...` URL.
 9. Sign out and confirm `/api/entries?kind=article` returns 401 without the session cookie.
+10. Add one harmless redirect in admin, rebuild/deploy, and request its old path. Confirm the HTTP status (301/302/307/308) and `Location` header. If Workers Static Assets does not honour `_redirects` in the current plan, implement the rule with Cloudflare Redirect Rules instead and record the change before relying on redirects for old URLs.
 
 ## 8. Operations and rollback
 

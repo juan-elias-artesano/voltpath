@@ -25,6 +25,7 @@ This is the owner-approval gate. The site is built and locally verified, but it 
 - [ ] Connect `voltpath-web` to Workers Builds (or deploy manually) with `PUBLIC_SITE_URL=https://voltpath.co.uk`; attach `voltpath.co.uk`.
 - [ ] Decide whether `www.voltpath.co.uk` should redirect to the apex and configure that redirect.
 - [ ] Confirm TLS certificates, HSTS/HTTPS, admin sign-in, publish → Git commit → rebuild → live page flow.
+- [ ] Verify one real redirect after deployment: HTTP status and `Location` must match the rule; Workers Static Assets `_redirects` support must be confirmed on the live Worker (otherwise use Cloudflare Redirect Rules).
 - [ ] Optionally rebuild admin with `VITE_PUBLIC_SITE_URL=https://voltpath.co.uk` to enable the “View site” topbar link.
 
 ### 2. Legal identity, policies and contact
