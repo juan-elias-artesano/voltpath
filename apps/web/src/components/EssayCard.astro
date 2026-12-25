@@ -1,0 +1,72 @@
+---
+import { getTopic, type ArticleFrontmatter } from "@voltpath/content-model";
+
+import { articleHref, formatDate, readingTime } from "../lib/content";
+
+interface Props {
+  entry: {
+    id: string;
+    data: ArticleFrontmatter;
+    body?: string;
+  };
+  index?: number;
+}
+
+const { entry, index = 0 } = Astro.props;
+const topic = getTopic(entry.data.topic);
+const href = articleHref(entry.id);
+const covers: Record<string, string> = {
+  solar: "solar",
+  "battery-storage": "storage",
+  "backup-power": "backup",
+  "energy-efficiency": "efficiency"
+};
+const cover = covers[entry.data.topic] ?? "backup";
+const number = String(index + 1).padStart(2, "0");
+---
+
+<article class="essay-card" data-topic={entry.data.topic}>
+  <a
+    class={`essay-card__cover essay-card__cover--${cover}`}
+    href={href}
+    aria-hidden="true"
+    tabindex="-1"
+  >
+    <span class="essay-card__num">{number}</span>
+    {
+      cover === "solar" ? (
+        <>
+          <span class="essay-card__sun"></span>
+          <span class="essay-card__horizon"></span>
+          <span class="essay-card__spark">✦</span>
+        </>
+      ) : cover === "backup" ? (
+        <>
+          <span class="essay-card__orbit"></span>
+          <span class="essay-card__orbit essay-card__orbit--inner"></span>
+          <span class="essay-card__spark">✦</span>
+        </>
+      ) : (
+        <>
+          <span class="essay-card__bars"><i></i><i></i><i></i><i></i></span>
+          <span class="essay-card__orbit"></span>
+          <span class="essay-card__orbit essay-card__orbit--inner"></span>
+          <span class="essay-card__spark">✦</span>
+        </>
+      )
+    }
+  </a>
+
+  <div class="essay-card__body">
+    <p class="essay-card__meta">
+      <span>{topic?.name ?? entry.data.topic}</span>
+      <span>{formatDate(entry.data.publishedAt)}</span>
+      <span>{readingTime(entry.body)} min</span>
+    </p>
+    <h3><a href={href}>{entry.data.title}</a></h3>
+    <p class="essay-card__desc">{entry.data.description}</p>
+    <a class="essay-card__link" href={href} aria-label={`Read the guide: ${entry.data.title}`}>
+      Read the guide <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</article>

@@ -2,11 +2,8 @@
 import { getCollection } from "astro:content";
 import { TOPICS } from "@voltpath/content-model";
 
-import ArticleCard from "../components/ArticleCard.astro";
-import EnergyDiagram from "../components/EnergyDiagram.astro";
-import SectionHeading from "../components/SectionHeading.astro";
+import EssayCard from "../components/EssayCard.astro";
 import ToolCard from "../components/ToolCard.astro";
-import TopicCard from "../components/TopicCard.astro";
 import { SITE } from "../data/site";
 import { TOOLS } from "../data/tools";
 import { getPublishedArticles } from "../lib/content";
@@ -22,162 +19,263 @@ const selected = [...published]
   .slice(0, 3);
 ---
 
-<BaseLayout title="Home energy decisions that add up" description={SITE.description}>
-  <section class="shell home-hero">
-    <div class="home-hero__copy">
-      <p class="eyebrow">Independent UK home energy guide</p>
-      <h1 class="display">
-        Home energy decisions that <em>add up.</em>
-      </h1>
-      <p class="home-hero__lede">
-        Solar, batteries and backup power are big purchases with too many moving parts.
-        VoltPath makes the numbers visible — so you can judge a system before someone
-        sells you one.
-      </p>
-      <div class="hero-actions">
-        <a class="button button--primary" href="/tools/">
-          Start with your numbers <span class="button__arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="button button--secondary" href="/guides/">Read the guides</a>
-      </div>
-      <ul class="hero-principles" aria-label="How VoltPath works">
-        <li>Inputs shown, not hidden</li>
-        <li>No sponsored rankings</li>
-        <li>Built for UK homes</li>
-      </ul>
-    </div>
-    <EnergyDiagram />
-  </section>
+<BaseLayout title="Home energy, considered." description={SITE.description}>
+  <!-- 00 — Hero -->
+  <section class="hero" id="top">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow hero__eyebrow">
+          <span class="eyebrow__rule" aria-hidden="true"></span>
+          Independent British energy intelligence
+        </p>
 
-  <section class="shell" aria-label="Our approach">
-    <div class="principles">
-      <div class="principle">
-        <span class="principle__number">01</span>
-        <div>
-          <h2>Useful numbers first</h2>
-          <p>
-            Start with load, capacity, efficiency and tariffs — not a sales headline.
-            Every calculator shows its assumptions.
-          </p>
+        <h1 class="hero__title">
+          <span>Home energy,</span>
+          <em>considered.</em>
+        </h1>
+
+        <p class="hero__lede">
+          For the British home that values substance over noise. Independent guidance,
+          rigorous calculators and a clearer view of solar, storage and backup power.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="/tools/">
+            Find your numbers
+            <svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M1.5 8h12M9.5 4l4 4-4 4" />
+            </svg>
+          </a>
+          <a class="link-underline" href="/guides/">
+            Read the Journal
+            <svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M1.5 8h12M9.5 4l4 4-4 4" />
+            </svg>
+          </a>
+        </div>
+
+        <ul class="hero__assurances" aria-label="Our editorial principles">
+          <li>No sponsored rankings</li>
+          <li>Sources you can trace</li>
+          <li>Inputs shown, not hidden</li>
+        </ul>
+      </div>
+
+      <div class="hero__visual">
+        <span class="hero__edition" aria-hidden="true">Vol. I · MMXXVI</span>
+        <div class="instrument-wrap">
+          <div class="instrument-halo" aria-hidden="true"></div>
+          <span class="hero__star hero__star--one" aria-hidden="true">✦</span>
+          <span class="hero__star hero__star--two" aria-hidden="true">✦</span>
+
+          <article class="instrument" aria-label="Illustrative home energy study">
+            <header class="instrument__bar">
+              <span class="mono-label">System study <b>Nº 01</b></span>
+              <span class="illustrative-tag"><i aria-hidden="true"></i>Illustrative, not live</span>
+            </header>
+
+            <div class="instrument__stage" aria-hidden="true">
+              <div class="orbit orbit--outer"></div>
+              <div class="orbit orbit--inner"></div>
+              <div class="orbit orbit--arc"></div>
+              <span class="orbit-dot orbit-dot--one"></span>
+              <span class="orbit-dot orbit-dot--two"></span>
+              <span class="stage-label stage-label--left">CURRENT<br /><i>reserve</i></span>
+              <span class="stage-label stage-label--right">THE MARK<br /><i>in motion</i></span>
+              <div class="orb">
+                <div class="orb__inner">
+                  <video
+                    id="brandFilm"
+                    class="orb__film"
+                    data-brand-film
+                    data-src="/media/brand-film.mp4"
+                    poster="/media/brand-film-poster.webp"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    aria-hidden="true"
+                    tabindex="-1"
+                  ></video>
+                </div>
+              </div>
+            </div>
+
+            <div class="instrument__readout">
+              <div class="readout-intro">
+                <span class="mono-label">The balanced home</span>
+                <p>One plausible system. Every figure open to question.</p>
+              </div>
+              <dl class="readout">
+                <div>
+                  <dt>Solar</dt>
+                  <dd>6.4<span>kWp</span></dd>
+                </div>
+                <div>
+                  <dt>Storage</dt>
+                  <dd>13.5<span>kWh</span></dd>
+                </div>
+                <div>
+                  <dt>Backed up</dt>
+                  <dd>8<span>circuits</span></dd>
+                </div>
+              </dl>
+            </div>
+
+            <footer class="instrument__foot">
+              <span>Inputs shown</span>
+              <span>Assumptions open</span>
+              <span>Your numbers next</span>
+            </footer>
+          </article>
         </div>
       </div>
-      <div class="principle">
-        <span class="principle__number">02</span>
+    </div>
+
+    <div class="wrap hero__baseline">
+      <span>Scroll to explore</span>
+      <span class="hero__baseline-rule" aria-hidden="true"></span>
+      <span>Independent · United Kingdom</span>
+    </div>
+  </section>
+
+  <!-- 01 — Creed -->
+  <section class="creed" id="method">
+    <div class="wrap">
+      <header class="section-heading section-heading--creed">
         <div>
-          <h2>Read the assumptions</h2>
-          <p>
-            A payback figure is only as good as the inputs behind it. We make the limits
-            of each estimate explicit.
-          </p>
+          <p class="eyebrow"><span class="eyebrow__num">01</span> The VoltPath standard</p>
+          <h2 class="section-title">Luxury is <em>clarity.</em></h2>
         </div>
-      </div>
-      <div class="principle">
-        <span class="principle__number">03</span>
+        <p class="section-lead">
+          Most energy advice is written to sell something. Ours is written to help you
+          decide. That difference shows in every number and every sentence.
+        </p>
+      </header>
+
+      <ol class="creed-grid">
+        <li class="creed-item">
+          <span class="creed-item__num">01</span>
+          <h3>Begin with inputs</h3>
+          <p>Capacity, load, tariff, efficiency. We start with the facts that actually change the answer.</p>
+        </li>
+        <li class="creed-item">
+          <span class="creed-item__num">02</span>
+          <h3>Show the working</h3>
+          <p>Every estimate is open to inspection. No black box, no flattering default, no hidden assumption.</p>
+        </li>
+        <li class="creed-item">
+          <span class="creed-item__num">03</span>
+          <h3>Name the limits</h3>
+          <p>A simple number is not always a reliable one. We say plainly what a model leaves out.</p>
+        </li>
+        <li class="creed-item">
+          <span class="creed-item__num">04</span>
+          <h3>Stay independent</h3>
+          <p>No sponsored rankings, no manufactured urgency. Any future commercial link will be labelled as one.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 02 — Instruments -->
+  <section class="instruments" id="instruments">
+    <div class="wrap">
+      <header class="section-heading">
         <div>
-          <h2>Check before you buy</h2>
-          <p>
-            Guides are written to help you ask a qualified installer better questions
-            and recognise a weak quote.
-          </p>
+          <p class="eyebrow"><span class="eyebrow__num">02</span> Instruments</p>
+          <h2 class="section-title">The arithmetic,<br /><em>beautifully clear.</em></h2>
         </div>
+        <div class="section-heading__aside">
+          <p class="section-lead">
+            Three free tools for the questions that come before a quote. Each keeps its
+            assumptions on the table and its workings in plain sight.
+          </p>
+          <p class="micro-note">Nothing leaves your browser. No account. No tracking.</p>
+        </div>
+      </header>
+
+      <div class="tool-grid">
+        {TOOLS.map((tool) => <ToolCard tool={tool} />)}
       </div>
+
+      <nav class="topic-rail" aria-label="Browse by subject">
+        <p class="topic-rail__head">Four subjects · one energy plan</p>
+        <ul class="topic-rail__list">
+          {
+            TOPICS.map((topic) => (
+              <li>
+                <a href={`/${topic.slug}/`}>
+                  {topic.name}
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
     </div>
   </section>
 
-  <section class="shell section" aria-labelledby="tools-title">
-    <SectionHeading
-      eyebrow="Calculators"
-      title="Start with your <em>numbers.</em>"
-      linkHref="/tools/"
-      linkLabel="All calculators"
-    >
-      Three free tools for the questions that come before a quote. Nothing is sent to a
-      server, and every assumption stays on screen.
-    </SectionHeading>
-    <div class="tools-grid">
-      {TOOLS.map((tool) => <ToolCard tool={tool} />)}
-    </div>
-  </section>
-
-  <section class="shell section" aria-labelledby="topics-title">
-    <SectionHeading
-      eyebrow="Understand the system"
-      title="Four topics. <em>One energy plan.</em>"
-      linkHref="/guides/"
-      linkLabel="All guides"
-    >
-      Generation, storage, backup and demand are connected. Pick the part of the puzzle
-      you need to understand first.
-    </SectionHeading>
-    <div class="topics-grid">
-      {TOPICS.map((topic, index) => <TopicCard topic={topic} index={index} />)}
-    </div>
-  </section>
-
+  <!-- 03 — Journal -->
   {
     selected.length > 0 ? (
-      <section class="shell section" aria-labelledby="guides-title">
-        <SectionHeading
-          eyebrow="From the editorial desk"
-          title="Start with a <em>better question.</em>"
-          linkHref="/guides/"
-          linkLabel="All guides"
-        >
-          Practical explainers for the decisions that come before a solar, battery or
-          backup quote.
-        </SectionHeading>
-        <div class="stories-grid">
-          {selected.map((entry) => <ArticleCard entry={entry} />)}
+      <section class="journal" id="journal">
+        <div class="journal__orbit journal__orbit--one" aria-hidden="true"></div>
+        <div class="journal__orbit journal__orbit--two" aria-hidden="true"></div>
+        <div class="wrap">
+          <header class="section-heading section-heading--journal">
+            <div>
+              <p class="eyebrow eyebrow--gold"><span class="eyebrow__num">03</span> The Journal</p>
+              <h2 class="section-title section-title--light">Read before you <em>spend.</em></h2>
+            </div>
+            <div class="section-heading__aside">
+              <p class="section-lead section-lead--light">
+                Plain-English essays on the decisions that shape a home's energy — written
+                for the long term, not the sales cycle.
+              </p>
+              <a class="link-underline link-underline--gold" href="/guides/">
+                View all guides
+                <svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8h12M9.5 4l4 4-4 4" /></svg>
+              </a>
+            </div>
+          </header>
+
+          <div class="essay-grid">
+            {selected.map((entry, index) => <EssayCard entry={entry} index={index} />)}
+          </div>
         </div>
       </section>
     ) : null
   }
 
-  <section class="shell">
-    <div class="trust-band on-dark">
-      <div class="trust-band__copy">
-        <p class="eyebrow">The editorial standard</p>
-        <h2 class="section-title">Clear about what is known — and what is not.</h2>
-        <p>
-          VoltPath is an independent editorial project. We favour primary sources,
-          worked examples and plainly labelled estimates over confident-sounding claims.
-        </p>
-        <a class="button button--secondary" href="/editorial-policy/">
-          Read our editorial policy <span class="button__arrow" aria-hidden="true">→</span>
+  <!-- 04 — Invitation -->
+  <section class="invitation" id="invitation">
+    <div class="invitation__rings" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="wrap invitation__inner">
+      <p class="eyebrow"><span class="eyebrow__num">04</span> An invitation</p>
+      <h2 class="invitation__title">Begin with a<br /><em>better question.</em></h2>
+      <p class="invitation__lede">
+        A calmer, clearer way to plan a home's energy. Start with a calculator, follow a
+        source, or simply read until the numbers begin to make sense.
+      </p>
+      <div class="invitation__actions">
+        <a class="btn btn--primary" href="/tools/">
+          Open the instruments
+          <svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8h12M9.5 4l4 4-4 4" /></svg>
+        </a>
+        <a class="link-underline" href="/guides/">
+          Explore the Journal
+          <svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8h12M9.5 4l4 4-4 4" /></svg>
         </a>
       </div>
-      <div class="trust-band__list">
-        <ol>
-          <li>
-            <span>01</span>
-            <div>
-              <strong>No invented experience</strong>
-              <p>We do not pretend to have tested equipment we have not tested.</p>
-            </div>
-          </li>
-          <li>
-            <span>02</span>
-            <div>
-              <strong>Calculations you can inspect</strong>
-              <p>Formulas and assumptions are visible alongside the result.</p>
-            </div>
-          </li>
-          <li>
-            <span>03</span>
-            <div>
-              <strong>Commercial links, clearly marked</strong>
-              <p>No affiliate relationship is active at launch. If that changes, we will say so.</p>
-            </div>
-          </li>
-          <li>
-            <span>04</span>
-            <div>
-              <strong>Corrections welcome</strong>
-              <p>Spotted an error? Tell us through the public repository.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
+      <p class="invitation__fineprint">Always free <span aria-hidden="true">✦</span> No account <span aria-hidden="true">✦</span> Built for British homes</p>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  import "../scripts/hero-motion.ts";
+</script>

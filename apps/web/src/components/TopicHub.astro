@@ -19,10 +19,10 @@ const articles = getArticlesByTopic(entries, topic.slug);
 const site = Astro.site ?? new URL("http://localhost:4321");
 const topicUrl = absoluteUrl(`/${topic.slug}/`, site);
 const topicColor = {
-  solar: "#eed69b",
-  "battery-storage": "#e3b797",
-  "backup-power": "#b9d7d6",
-  "energy-efficiency": "#c9e0b1"
+  solar: "#bb924c",
+  "battery-storage": "#4e72ff",
+  "backup-power": "#002dff",
+  "energy-efficiency": "#9e793d"
 }[topic.slug];
 ---
 

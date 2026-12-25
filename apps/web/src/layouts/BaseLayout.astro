@@ -1,8 +1,9 @@
 ---
 import "@fontsource-variable/manrope";
-import "@fontsource-variable/newsreader";
-import "@fontsource-variable/newsreader/wght-italic.css";
+import "@fontsource-variable/bodoni-moda";
+import "@fontsource-variable/bodoni-moda/wght-italic.css";
 import "../styles/global.css";
+import "../styles/inner.css";
 
 import Seo from "../components/Seo.astro";
 import SiteFooter from "../components/SiteFooter.astro";
@@ -25,7 +26,7 @@ const props = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" class="is-loaded">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -33,10 +34,18 @@ const props = Astro.props;
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <canvas id="electric-veil" aria-hidden="true"></canvas>
+    <div class="page-arcs" aria-hidden="true">
+      <div class="page-arc page-arc--one"></div>
+      <div class="page-arc page-arc--two"></div>
+    </div>
     <SiteHeader />
     <main id="main">
       <slot />
     </main>
     <SiteFooter />
+    <script>
+      import "../scripts/ambient.ts";
+    </script>
   </body>
 </html>

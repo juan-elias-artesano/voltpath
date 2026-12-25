@@ -2,54 +2,40 @@
 import { menuConfigSchema } from "@voltpath/content-model";
 
 import rawMenus from "../data/menus.json";
-import Logo from "./Logo.astro";
 
 const menus = menuConfigSchema.parse(rawMenus);
-const explore = menus.footer.slice(0, 6);
-const trust = menus.footer.slice(6);
+const columns = [
+  { title: "Explore", items: menus.footer.slice(0, 4) },
+  { title: "Library", items: menus.footer.slice(4, 6) },
+  { title: "The project", items: menus.footer.slice(6) }
+].filter((column) => column.items.length > 0);
 const year = new Date().getFullYear();
 ---
 
-<footer class="site-footer on-dark">
-  <div class="shell">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <Logo inverse />
-        <p>
-          Independent, UK-first home energy guides and calculators. Clear inputs, visible
-          assumptions and no sponsored rankings.
-        </p>
-      </div>
-      <nav class="footer-nav" aria-label="Footer navigation">
-        <div>
-          <h2>Explore</h2>
-          <ul>
-            {
-              explore.map((item) => (
-                <li>
-                  <a href={item.href}>{item.label}</a>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-        <div>
-          <h2>Trust & policies</h2>
-          <ul>
-            {
-              trust.map((item) => (
-                <li>
-                  <a href={item.href}>{item.label}</a>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-      </nav>
+<footer class="site-footer">
+  <div class="shell footer__grid">
+    <div class="footer__brand">
+      <a class="brand brand--footer" href="/" aria-label="VoltPath — home">
+        <span class="wordmark">
+          <span class="wordmark__text">VoltPath</span>
+        </span>
+      </a>
+      <p>Independent British guidance on home energy.<br />Clarity, by design.</p>
     </div>
-    <div class="footer-bottom">
-      <p>© {year} VoltPath. Independent editorial project. Pre-launch edition.</p>
-      <p>General information and estimates only — not a quote or installation design.</p>
-    </div>
+
+    {
+      columns.map((column) => (
+        <nav class="footer__col" aria-label={column.title}>
+          <h2 class="footer__label">{column.title}</h2>
+          {column.items.map((item) => (
+            <a href={item.href}>{item.label}</a>
+          ))}
+        </nav>
+      ))
+    }
+  </div>
+  <div class="shell footer__bottom">
+    <p>© {year} VoltPath. Independent editorial project. Pre-launch edition.</p>
+    <p>General information and estimates only — not a quote or installation design.</p>
   </div>
 </footer>

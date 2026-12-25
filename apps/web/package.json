@@ -17,8 +17,8 @@
     "@astrojs/markdown-remark": "^7.4.0",
     "@astrojs/rss": "4.0.20",
     "@astrojs/sitemap": "3.7.8",
+    "@fontsource-variable/bodoni-moda": "6.0.0",
     "@fontsource-variable/manrope": "5.3.2",
-    "@fontsource-variable/newsreader": "5.3.1",
     "@voltpath/content-model": "*",
     "astro": "7.5.3",
     "rehype-sanitize": "6.0.0"

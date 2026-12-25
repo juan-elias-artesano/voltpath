@@ -2,16 +2,21 @@
 import { menuConfigSchema } from "@voltpath/content-model";
 
 import rawMenus from "../data/menus.json";
-import Logo from "./Logo.astro";
 
 const menus = menuConfigSchema.parse(rawMenus);
 const path = Astro.url.pathname;
 ---
 
-<header class="site-header">
+<header class="site-header" data-site-header>
   <div class="shell header-inner">
-    <Logo />
-    <nav class="nav-desktop" aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label="VoltPath — home">
+      <span class="wordmark">
+        <span class="wordmark__text wordmark__text--dark">VoltPath</span>
+        <span class="wordmark__text wordmark__text--light" aria-hidden="true">VoltPath</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Primary navigation">
       <ul>
         {
           menus.primary.map((item) => (
@@ -24,8 +29,12 @@ const path = Astro.url.pathname;
         }
       </ul>
     </nav>
+
     <details class="mobile-nav">
-      <summary>Menu</summary>
+      <summary>
+        <span>Menu</span>
+        <i aria-hidden="true"></i>
+      </summary>
       <nav class="mobile-nav__panel" aria-label="Mobile navigation">
         <ul>
           {
@@ -42,3 +51,7 @@ const path = Astro.url.pathname;
     </details>
   </div>
 </header>
+
+<script>
+  import "../scripts/header.ts";
+</script>

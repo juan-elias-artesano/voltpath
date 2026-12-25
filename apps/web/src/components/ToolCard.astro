@@ -9,14 +9,43 @@ const { tool } = Astro.props;
 ---
 
 <a class="tool-card" href={tool.path}>
+  <span class="tool-card__hairline" aria-hidden="true"></span>
   <div class="tool-card__top">
-    <span class="tool-card__number">{tool.number}</span>
-    <span>{tool.eyebrow}</span>
+    <span class="tool-card__num">{tool.number}</span>
+    <span class="tool-card__tag">{tool.eyebrow}</span>
   </div>
-  <h3>{tool.name}</h3>
+
+  <div class="tool-card__glyph" aria-hidden="true">
+    {
+      tool.slug === "battery-runtime-calculator" ? (
+        <svg viewBox="0 0 72 72">
+          <rect x="13" y="22" width="40" height="29" rx="6" />
+          <path d="M59 30v13M22 36h8M35 36h14M23 22v-5M43 22v-5" />
+          <path class="glyph-gold" d="M37 27l-7 11h7l-2 9 8-12h-7l1-8Z" />
+        </svg>
+      ) : tool.slug === "backup-battery-sizing-calculator" ? (
+        <svg viewBox="0 0 72 72">
+          <circle cx="36" cy="37" r="24" />
+          <circle cx="36" cy="37" r="15" />
+          <path d="M36 8v7M36 59v7M7 37h7M58 37h7" />
+          <path class="glyph-gold" d="M36 24l10 20H26l10-20Z" />
+          <path d="M36 31v11" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 72 72">
+          <path d="M8 52h56M10 47c12-1 22-11 26-25M16 52c10-5 21-8 36-9" />
+          <circle cx="43" cy="24" r="10" />
+          <path class="glyph-gold" d="M43 8v5M43 35v5M27 24h5M54 24h5M32 13l4 4M50 31l4 4M54 13l-4 4M36 31l-4 4" />
+          <path d="M9 58h54" stroke-dasharray="1 5" />
+        </svg>
+      )
+    }
+  </div>
+
+  <h3>{tool.shortName}</h3>
   <p>{tool.description}</p>
-  <div class="tool-card__cta">
-    <span>Open calculator</span>
-    <span aria-hidden="true">→</span>
-  </div>
+  <span class="tool-card__link">
+    Open the instrument
+    <svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8h12M9.5 4l4 4-4 4" /></svg>
+  </span>
 </a>

@@ -14,25 +14,32 @@ interface Props {
 const { entry } = Astro.props;
 const topic = getTopic(entry.data.topic);
 const href = articleHref(entry.id);
+const accents: Record<string, string> = {
+  solar: "#bb924c",
+  "battery-storage": "#4e72ff",
+  "backup-power": "#002dff",
+  "energy-efficiency": "#9e793d"
+};
+const accent = accents[entry.data.topic] ?? "#9e793d";
 ---
 
-<article class="story-card" data-topic={entry.data.topic}>
-  <a class="story-card__media" href={href} tabindex="-1" aria-hidden="true">
-    {
-      entry.data.image ? (
+<article class="article-card" data-topic={entry.data.topic} style={`--topic-accent: ${accent}`}>
+  {
+    entry.data.image ? (
+      <a class="article-card__media" href={href} tabindex="-1" aria-hidden="true">
         <img src={entry.data.image.src} alt={entry.data.image.alt} loading="lazy" decoding="async" />
-      ) : null
-    }
-  </a>
-  <div class="story-card__body">
-    <div class="story-card__meta">
+      </a>
+    ) : null
+  }
+  <div class="article-card__body">
+    <p class="article-card__meta">
       <span>{topic?.shortName ?? entry.data.topic}</span>
       <span>{formatDate(entry.data.publishedAt)}</span>
       <span>{readingTime(entry.body)} min read</span>
-    </div>
+    </p>
     <h3><a href={href}>{entry.data.title}</a></h3>
-    <p>{entry.data.description}</p>
-    <a class="text-link story-card__link" href={href} aria-label={`Read ${entry.data.title}`}>
+    <p class="article-card__desc">{entry.data.description}</p>
+    <a class="article-card__link" href={href} aria-label={`Read the guide: ${entry.data.title}`}>
       Read the guide <span aria-hidden="true">→</span>
     </a>
   </div>

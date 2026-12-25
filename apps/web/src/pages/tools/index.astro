@@ -23,47 +23,36 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   </header>
 
   <section class="shell listing-section" aria-label="Available calculators">
-    <div class="tools-grid">
+    <div class="tool-grid">
       {TOOLS.map((tool) => <ToolCard tool={tool} />)}
     </div>
   </section>
 
   <section class="shell section">
-    <div class="trust-band on-dark">
-      <div class="trust-band__copy">
-        <p class="eyebrow">Using these tools well</p>
-        <h2 class="section-title">A result is a starting point, not a quotation.</h2>
-        <p>
-          Change one input at a time to see what drives the answer. Then take the
-          assumptions to a qualified installer and ask them to test those numbers
-          against a real survey.
-        </p>
+    <header class="section-heading">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__num">04</span> Using these tools well</p>
+        <h2 class="section-title">A result is a starting point,<br /><em>not a quotation.</em></h2>
       </div>
-      <div class="trust-band__list">
-        <ol>
-          <li>
-            <span>01</span>
-            <div>
-              <strong>Use your own tariff</strong>
-              <p>Rates vary by supplier, tariff, region and time. The default examples are not live prices.</p>
-            </div>
-          </li>
-          <li>
-            <span>02</span>
-            <div>
-              <strong>Treat output as an estimate</strong>
-              <p>Real performance depends on loads, weather, wiring, controls and usage.</p>
-            </div>
-          </li>
-          <li>
-            <span>03</span>
-            <div>
-              <strong>No data leaves this page</strong>
-              <p>Calculations run in your browser. There is no account, tracking or saved input.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
+      <p class="section-lead">
+        Change one input at a time to see what drives the answer. Then take the
+        assumptions to a qualified installer and ask them to test those numbers
+        against a real survey.
+      </p>
+    </header>
+    <div class="tool-notes-grid">
+      <article class="formula-panel">
+        <h2>Use your own tariff</h2>
+        <p>Rates vary by supplier, tariff, region and time. The default examples are not live prices.</p>
+      </article>
+      <article class="formula-panel">
+        <h2>Treat output as an estimate</h2>
+        <p>Real performance depends on loads, weather, wiring, controls and usage.</p>
+      </article>
+      <article class="formula-panel">
+        <h2>No data leaves this page</h2>
+        <p>Calculations run in your browser. There is no account, tracking or saved input.</p>
+      </article>
     </div>
   </section>
 </BaseLayout>
