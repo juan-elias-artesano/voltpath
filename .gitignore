@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.dev.vars
+.npm-cache/
+.superpowers/
+PROJECT_MEMORY.md
+playwright-report/
+test-results/
+*.log
+.DS_Store
