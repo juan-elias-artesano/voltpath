@@ -12,6 +12,7 @@ import { ApiError, apiFetch, errorMessage } from "../api";
 import { Link } from "../components/Link";
 import { Notice } from "../components/Notice";
 import { renderMarkdownPreview } from "../lib/markdown";
+import { publicPageUrl } from "../lib/public-url";
 import { navigate } from "../router";
 
 interface EditorState {
@@ -329,6 +330,7 @@ export function EntryEditor({ kind, id }: Props) {
   }
 
   const publicHref = isValidSlug(slug) ? (kind === "article" ? `/guides/${slug}/` : `/${slug}/`) : null;
+  const publicPageHref = publicPageUrl(import.meta.env.VITE_PUBLIC_SITE_URL as string | undefined, publicHref);
   const errorEntries = Object.entries(fieldErrors);
 
   return (
@@ -347,7 +349,9 @@ export function EntryEditor({ kind, id }: Props) {
               <span class="status-badge status-badge--published">Published</span>
             )}
             {dirty ? <span class="unsaved-marker">Unsaved changes</span> : null}
-            {published && publicHref ? <a href={publicHref} target="_blank" rel="noreferrer" class="text-button">View public page ↗</a> : null}
+            {published && publicPageHref ? (
+              <a href={publicPageHref} target="_blank" rel="noreferrer" class="text-button">View public page ↗</a>
+            ) : null}
           </div>
         </div>
       </div>
