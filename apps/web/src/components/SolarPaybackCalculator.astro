@@ -1,0 +1,84 @@
+---
+import NumberField from "./NumberField.astro";
+---
+
+<div class="calculator-layout" data-calculator-root>
+  <form class="calculator-card calculator-form" data-calculator="solar-payback" novalidate>
+    <div class="calculator-card__head">
+      <h2>Your inputs</h2>
+      <span>Example values</span>
+    </div>
+    <div class="calc-fields">
+      <NumberField
+        name="installedCostGbp"
+        label="Installed cost"
+        unit="£"
+        value="7500"
+        hint="The full quoted price, not just the panels."
+      />
+      <NumberField
+        name="annualGenerationKwh"
+        label="Estimated annual generation"
+        unit="kWh"
+        value="4000"
+        hint="An estimate for your roof and location."
+      />
+      <NumberField
+        name="selfConsumptionPct"
+        label="Share self-consumed"
+        unit="%"
+        value="45"
+        hint="The share of generation used at home rather than exported."
+      />
+      <NumberField
+        name="importRatePence"
+        label="Import tariff"
+        unit="p/kWh"
+        value="25"
+        hint="The rate you pay for the electricity you avoid buying."
+      />
+      <NumberField
+        name="exportRatePence"
+        label="Export tariff"
+        unit="p/kWh"
+        value="10"
+        hint="The rate paid for exported electricity on your tariff."
+      />
+      <NumberField
+        name="annualMaintenanceGbp"
+        label="Annual maintenance"
+        unit="£"
+        value="0"
+        hint="A yearly ownership cost; enter 0 if you are leaving it out."
+      />
+    </div>
+    <div class="calculator-actions">
+      <button class="button button--primary" type="submit">
+        Calculate payback <span class="button__arrow" aria-hidden="true">→</span>
+      </button>
+      <button class="button button--secondary" type="reset">Reset example</button>
+    </div>
+  </form>
+
+  <div class="calculator-result" data-result data-state="idle" aria-live="polite" aria-atomic="true">
+    <p class="calculator-result__label">Simple estimate</p>
+    <div class="calculator-result__primary" data-result-content hidden>
+      <strong data-result-primary>—</strong>
+      <span data-result-primary-label>Simple payback</span>
+    </div>
+    <dl class="result-rows" data-result-rows hidden>
+      <div><dt>Annual benefit</dt><dd data-result-row="benefit">—</dd></div>
+      <div><dt>Self-consumed</dt><dd data-result-row="self">—</dd></div>
+      <div><dt>Exported</dt><dd data-result-row="export">—</dd></div>
+      <div><dt>20-year simple net</dt><dd data-result-row="twenty">—</dd></div>
+    </dl>
+    <p class="calculator-result__empty" data-result-empty>
+      Enter your own inputs and select Calculate. This simple estimate leaves out tariff
+      changes, degradation, inflation and replacement costs.
+    </p>
+  </div>
+</div>
+
+<script>
+  import "../scripts/calculator-client.ts";
+</script>

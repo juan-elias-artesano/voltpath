@@ -1,0 +1,80 @@
+---
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import BatteryRuntimeCalculator from "../../components/BatteryRuntimeCalculator.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const site = Astro.site ?? new URL("http://localhost:4321");
+---
+
+<BaseLayout
+  title="Battery runtime calculator"
+  description="Estimate how long a home battery will carry an average backup load using usable capacity, depth of discharge and round-trip efficiency."
+  jsonLd={[
+    {
+      "@type": "WebApplication",
+      name: "VoltPath battery runtime calculator",
+      url: new URL("/tools/battery-runtime-calculator/", site).toString(),
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Any modern browser",
+      browserRequirements: "Requires JavaScript",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" }
+    }
+  ]}
+>
+  <header class="shell page-intro">
+    <div class="page-intro__inner">
+      <Breadcrumbs
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Calculators", href: "/tools/" },
+          { label: "Battery runtime" }
+        ]}
+      />
+      <p class="eyebrow">Calculator 01 · Capacity to hours</p>
+      <h1 class="page-title">How long will the battery carry the load?</h1>
+      <p class="lead">
+        Estimate runtime from usable battery energy and a steady average load. Use the
+        figures from a real quote or datasheet — the values below are only an example.
+      </p>
+    </div>
+  </header>
+
+  <section class="shell" aria-label="Battery runtime calculator">
+    <BatteryRuntimeCalculator />
+    <div class="calculator-notes">
+      <div class="formula-panel">
+        <h2>The arithmetic</h2>
+        <p>
+          <span class="formula">usable AC kWh = capacity × DoD × efficiency</span><br />
+          <span class="formula">hours = usable AC kWh ÷ (load W ÷ 1,000)</span>
+        </p>
+        <p>
+          A 10 kWh battery at 90% depth of discharge and 90% round-trip efficiency
+          yields 8.1 kWh. Drawing 500 W gives an estimated 16.2 hours at that constant
+          average load.
+        </p>
+      </div>
+      <div class="formula-panel">
+        <h2>What this estimate leaves out</h2>
+        <p>
+          Startup surges, the inverter's continuous power limit, temperature, controls
+          and a changing load pattern. A battery can have enough energy but still fail
+          to start a pump, kettle or heater. The result is an energy-only estimate, not
+          a backup design.
+        </p>
+      </div>
+    </div>
+    <div class="calculator-next">
+      <p>Need to work backwards from a target runtime instead?</p>
+      <div class="hero-actions" style="margin:0">
+        <a class="button button--secondary button--small" href="/tools/backup-battery-sizing-calculator/">
+          Backup sizing calculator <span aria-hidden="true">→</span>
+        </a>
+        <a class="button button--secondary button--small" href="/guides/how-to-read-home-battery-specs/">
+          Read battery specs guide
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

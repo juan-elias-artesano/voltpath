@@ -1,0 +1,76 @@
+---
+import NumberField from "./NumberField.astro";
+---
+
+<div class="calculator-layout" data-calculator-root>
+  <form class="calculator-card calculator-form" data-calculator="backup-sizing" novalidate>
+    <div class="calculator-card__head">
+      <h2>Your inputs</h2>
+      <span>Example values</span>
+    </div>
+    <div class="calc-fields">
+      <NumberField
+        name="essentialLoadW"
+        label="Essential load"
+        unit="W"
+        value="500"
+        hint="Running watts for the essentials you plan to back up."
+      />
+      <NumberField
+        name="runtimeHours"
+        label="Desired runtime"
+        unit="hours"
+        value="8"
+        hint="How long the backup should carry that average load."
+      />
+      <NumberField
+        name="dodPct"
+        label="Depth of discharge"
+        unit="%"
+        value="80"
+        hint="The share of nominal capacity you plan to use."
+      />
+      <NumberField
+        name="efficiencyPct"
+        label="Round-trip efficiency"
+        unit="%"
+        value="90"
+        hint="Allow for conversion losses on the way in and out."
+      />
+      <NumberField
+        name="reservePct"
+        label="Reserve margin"
+        unit="%"
+        value="20"
+        hint="Extra headroom for ageing, cold weather and planning uncertainty."
+        wide
+      />
+    </div>
+    <div class="calculator-actions">
+      <button class="button button--primary" type="submit">
+        Size the battery <span class="button__arrow" aria-hidden="true">→</span>
+      </button>
+      <button class="button button--secondary" type="reset">Reset example</button>
+    </div>
+  </form>
+
+  <div class="calculator-result" data-result data-state="idle" aria-live="polite" aria-atomic="true">
+    <p class="calculator-result__label">Estimate</p>
+    <div class="calculator-result__primary" data-result-content hidden>
+      <strong data-result-primary>—</strong>
+      <span data-result-primary-label>Indicative nominal battery capacity</span>
+    </div>
+    <dl class="result-rows" data-result-rows hidden>
+      <div><dt>Energy needed after conversion losses</dt><dd data-result-row="usable">—</dd></div>
+      <div><dt>Nominal capacity with reserve</dt><dd data-result-row="nominal">—</dd></div>
+    </dl>
+    <p class="calculator-result__empty" data-result-empty>
+      Enter your essentials and target runtime. The result sizes energy only — an
+      installer must still check continuous output, start-up surges and backup circuits.
+    </p>
+  </div>
+</div>
+
+<script>
+  import "../scripts/calculator-client.ts";
+</script>

@@ -33,10 +33,14 @@
   --radius-lg: 34px;
 }
 
-*,
+*, 
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 html {
@@ -2001,6 +2005,30 @@ h3 {
   font-size: 0.74rem;
 }
 
+.calculator-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.calculator-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.calculator-next p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+}
+
 /* ---------- Trust / static pages ---------- */
 
 .trust-content {
@@ -2170,6 +2198,10 @@ h3 {
   }
 
   .calculator-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .calculator-notes {
     grid-template-columns: 1fr;
   }
 

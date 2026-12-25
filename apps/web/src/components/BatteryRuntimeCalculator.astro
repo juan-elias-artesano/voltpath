@@ -1,0 +1,69 @@
+---
+import NumberField from "./NumberField.astro";
+---
+
+<div class="calculator-layout" data-calculator-root>
+  <form class="calculator-card calculator-form" data-calculator="battery-runtime" novalidate>
+    <div class="calculator-card__head">
+      <h2>Your inputs</h2>
+      <span>Example values</span>
+    </div>
+    <div class="calc-fields">
+      <NumberField
+        name="capacityKwh"
+        label="Battery capacity"
+        unit="kWh"
+        value="10"
+        hint="Use the figure on the quote or datasheet."
+      />
+      <NumberField
+        name="dodPct"
+        label="Depth of discharge"
+        unit="%"
+        value="90"
+        hint="The share the system normally allows you to use."
+      />
+      <NumberField
+        name="efficiencyPct"
+        label="Round-trip efficiency"
+        unit="%"
+        value="90"
+        hint="Energy returned after charging and discharging losses."
+      />
+      <NumberField
+        name="loadW"
+        label="Average backup load"
+        unit="W"
+        value="500"
+        hint="An average over the period, not the peak surge."
+      />
+    </div>
+    <div class="calculator-actions">
+      <button class="button button--primary" type="submit">
+        Calculate runtime <span class="button__arrow" aria-hidden="true">→</span>
+      </button>
+      <button class="button button--secondary" type="reset">Reset example</button>
+    </div>
+  </form>
+
+  <div class="calculator-result" data-result data-state="idle" aria-live="polite" aria-atomic="true">
+    <p class="calculator-result__label">Estimate</p>
+    <div class="calculator-result__primary" data-result-content hidden>
+      <strong data-result-primary>—</strong>
+      <span data-result-primary-label>Estimated runtime</span>
+    </div>
+    <dl class="result-rows" data-result-rows hidden>
+      <div><dt>Usable AC energy</dt><dd data-result-row="usable">—</dd></div>
+      <div><dt>Runtime in hours</dt><dd data-result-row="hours">—</dd></div>
+      <div><dt>Runtime in days</dt><dd data-result-row="days">—</dd></div>
+    </dl>
+    <p class="calculator-result__empty" data-result-empty>
+      Enter your values and select Calculate. The result is an estimate for a constant
+      average load, not a guarantee of backup performance.
+    </p>
+  </div>
+</div>
+
+<script>
+  import "../scripts/calculator-client.ts";
+</script>

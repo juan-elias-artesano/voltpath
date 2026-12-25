@@ -1,0 +1,83 @@
+---
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import SolarPaybackCalculator from "../../components/SolarPaybackCalculator.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const site = Astro.site ?? new URL("http://localhost:4321");
+---
+
+<BaseLayout
+  title="Solar savings and payback calculator"
+  description="Estimate annual solar benefit and simple payback from installed cost, generation, self-consumption, import and export tariffs, and maintenance."
+  jsonLd={[
+    {
+      "@type": "WebApplication",
+      name: "VoltPath solar savings and payback calculator",
+      url: new URL("/tools/solar-payback-calculator/", site).toString(),
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Any modern browser",
+      browserRequirements: "Requires JavaScript",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" }
+    }
+  ]}
+>
+  <header class="shell page-intro">
+    <div class="page-intro__inner">
+      <Breadcrumbs
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Calculators", href: "/tools/" },
+          { label: "Solar payback" }
+        ]}
+      />
+      <p class="eyebrow">Calculator 03 · Generation and tariffs to years</p>
+      <h1 class="page-title">Test the payback, not just the promise.</h1>
+      <p class="lead">
+        Turn a generation estimate, self-consumption share and your tariffs into a
+        simple annual benefit and payback. Every input stays visible, so you can change
+        the case and see what drives it.
+      </p>
+    </div>
+  </header>
+
+  <section class="shell" aria-label="Solar savings and payback calculator">
+    <SolarPaybackCalculator />
+    <div class="calculator-notes">
+      <div class="formula-panel">
+        <h2>The arithmetic</h2>
+        <p>
+          <span class="formula">self-consumed = generation × self-consumption share</span><br />
+          <span class="formula">annual benefit = self-consumed × import rate + exported × export rate − maintenance</span><br />
+          <span class="formula">simple payback = installed cost ÷ annual benefit</span>
+        </p>
+        <p>
+          The example — £7,500 installed cost, 4,000 kWh generated, 45% self-consumed,
+          25p import and 10p export — gives £670 a year and about 11.2 years' simple
+          payback.
+        </p>
+      </div>
+      <div class="formula-panel">
+        <h2>What the result does not include</h2>
+        <p>
+          Tariff changes, inflation, the time value of money, panel degradation,
+          inverter replacement, battery losses or changes in household demand. The
+          20-year figure is a simple undiscounted sum, not a financial forecast. Compare
+          the result with our <a href="/guides/solar-payback-worked-example-uk/">worked
+          payback example</a>.
+        </p>
+      </div>
+    </div>
+    <div class="calculator-next">
+      <p>Want to understand the difference between avoided imports and export income?</p>
+      <div class="hero-actions" style="margin:0">
+        <a class="button button--secondary button--small" href="/guides/solar-self-consumption-uk/">
+          Read self-consumption guide
+        </a>
+        <a class="button button--secondary button--small" href="/guides/is-a-home-battery-worth-it-uk/">
+          Is a battery worth it?
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

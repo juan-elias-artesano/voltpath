@@ -1,0 +1,82 @@
+---
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import BackupSizingCalculator from "../../components/BackupSizingCalculator.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const site = Astro.site ?? new URL("http://localhost:4321");
+---
+
+<BaseLayout
+  title="Backup battery sizing calculator"
+  description="Size a home backup battery from your essential load, target runtime, usable depth, efficiency and a reserve margin — with the formula visible."
+  jsonLd={[
+    {
+      "@type": "WebApplication",
+      name: "VoltPath backup battery sizing calculator",
+      url: new URL("/tools/backup-battery-sizing-calculator/", site).toString(),
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Any modern browser",
+      browserRequirements: "Requires JavaScript",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" }
+    }
+  ]}
+>
+  <header class="shell page-intro">
+    <div class="page-intro__inner">
+      <Breadcrumbs
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Calculators", href: "/tools/" },
+          { label: "Backup sizing" }
+        ]}
+      />
+      <p class="eyebrow">Calculator 02 · Load and hours to kWh</p>
+      <h1 class="page-title">Start with what must stay on.</h1>
+      <p class="lead">
+        Enter the essential load and how long it should run. This works backwards to an
+        indicative nominal battery capacity, with conversion losses, usable depth and
+        a reserve margin shown separately.
+      </p>
+    </div>
+  </header>
+
+  <section class="shell" aria-label="Backup battery sizing calculator">
+    <BackupSizingCalculator />
+    <div class="calculator-notes">
+      <div class="formula-panel">
+        <h2>The arithmetic</h2>
+        <p>
+          <span class="formula">load energy = (load W ÷ 1,000) × hours</span><br />
+          <span class="formula">nominal kWh = load energy ÷ efficiency × (1 + reserve) ÷ DoD</span>
+        </p>
+        <p>
+          The example — 500 W for 8 hours, 90% efficiency, 20% reserve and 80% depth of
+          discharge — needs about 4.4 kWh after conversion losses and an indicative
+          6.7 kWh nominal battery.
+        </p>
+      </div>
+      <div class="formula-panel">
+        <h2>Before using the number</h2>
+        <p>
+          This is an energy calculation, not a system specification. An installer must
+          confirm the inverter's continuous and peak output, start-up surges, which
+          circuits will be backed up and how the system isolates safely from the grid.
+          List your loads first with the
+          <a href="/guides/home-backup-loads-checklist-uk/">backup loads checklist</a>.
+        </p>
+      </div>
+    </div>
+    <div class="calculator-next">
+      <p>Already have a battery quote? Check what its runtime would be.</p>
+      <div class="hero-actions" style="margin:0">
+        <a class="button button--secondary button--small" href="/tools/battery-runtime-calculator/">
+          Battery runtime calculator <span aria-hidden="true">→</span>
+        </a>
+        <a class="button button--secondary button--small" href="/guides/home-battery-vs-generator-backup/">
+          Battery vs generator
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

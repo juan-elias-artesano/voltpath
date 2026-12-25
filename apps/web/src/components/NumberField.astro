@@ -1,0 +1,35 @@
+---
+interface Props {
+  name: string;
+  label: string;
+  unit: string;
+  value: string;
+  hint?: string;
+  wide?: boolean;
+}
+
+const { name, label, unit, value, hint, wide = false } = Astro.props;
+const id = `calc-${name}`;
+const errorId = `${id}-error`;
+const hintId = hint ? `${id}-hint` : undefined;
+const describedBy = [errorId, hintId].filter(Boolean).join(" ");
+---
+
+<div class:list={["field", { "field--wide": wide }]} data-field={name}>
+  <label for={id}>{label}</label>
+  <div class="field__control">
+    <input
+      id={id}
+      name={name}
+      type="text"
+      inputmode="decimal"
+      autocomplete="off"
+      value={value}
+      aria-describedby={describedBy}
+      data-calc-input
+    />
+    <span class="field__unit" aria-hidden="true">{unit}</span>
+  </div>
+  <span class="field__error" id={errorId} data-error-for={name} role="alert"></span>
+  {hint ? <span class="field__hint" id={hintId}>{hint}</span> : null}
+</div>
