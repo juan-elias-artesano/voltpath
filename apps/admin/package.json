@@ -1,0 +1,23 @@
+{
+  "name": "@voltpath/admin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@voltpath/content-model": "*",
+    "dompurify": "3.5.2",
+    "marked": "18.4.4",
+    "preact": "11.3.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "2.10.6",
+    "jsdom": "31.3.0",
+    "vite": "8.4.6"
+  }
+}
