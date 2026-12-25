@@ -6,6 +6,8 @@ dist/
 .npm-cache/
 .superpowers/
 PROJECT_MEMORY.md
+images/
+design-preview/
 playwright-report/
 test-results/
 *.log
