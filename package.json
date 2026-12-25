@@ -12,15 +12,18 @@
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:e2e": "npm run test:e2e --workspace @voltpath/web",
     "typecheck": "npm run typecheck --workspaces --if-present",
+    "check": "npm run typecheck",
     "build": "npm run build --workspace @voltpath/web && npm run build --workspace @voltpath/admin",
     "dev:web": "npm run dev --workspace @voltpath/web",
-    "dev:admin": "npm run dev --workspace @voltpath/admin",
+    "dev:admin": "npm run build --workspace @voltpath/admin && npm run dev --workspace @voltpath/cms-api",
     "dev:cms": "npm run dev --workspace @voltpath/cms-api"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",
     "@types/node": "^24.19.5",
+    "jsdom": "^29.0.0",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
   },

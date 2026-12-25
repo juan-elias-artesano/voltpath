@@ -354,6 +354,14 @@ h3 {
   color: var(--green-deep);
 }
 
+.affiliate-reference small {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--ink-faint);
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
 /* ---------- Header ---------- */
 
 .site-header {

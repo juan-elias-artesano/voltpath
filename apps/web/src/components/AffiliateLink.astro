@@ -1,0 +1,18 @@
+---
+import { isHttpsUrl } from "@voltpath/content-model";
+
+interface Props {
+  href: string;
+  partner: string;
+  disclosure: string;
+}
+
+const { href, partner, disclosure } = Astro.props;
+if (!isHttpsUrl(href)) throw new Error("Affiliate links must use an https:// URL");
+if (!disclosure.trim()) throw new Error("An affiliate link must carry a visible disclosure");
+---
+
+<span class="affiliate-reference">
+  <a href={href} rel="sponsored nofollow noopener" target="_blank">{partner}</a>
+  <small>{disclosure}</small>
+</span>
