@@ -7,7 +7,7 @@
   --ink: #041134;
   --ink-2: #06183f;
   --ink-soft: #354466;
-  --ink-muted: #63708c;
+  --ink-muted: #4f5b77;
   --cobalt: #002dff;
   --cobalt-deep: #0024d4;
   --cobalt-light: #4e72ff;
@@ -20,8 +20,9 @@
   --line: rgba(4, 17, 52, 0.12);
   --line-soft: rgba(4, 17, 52, 0.075);
   --line-gold: rgba(165, 126, 61, 0.45);
-  --gold-metal: linear-gradient(108deg, #5b3e17 0%, #8b6429 22%, #bb924c 42%, #e3c481 50%, #f9e9b6 52%, #c39a53 58%, #7f5a27 79%, #573b16 100%);
+  --gold-metal: linear-gradient(108deg, #4f3211 0%, #6b4f23 22%, #886127 40%, #9a7132 48%, #a57b39 51%, #9a7132 57%, #86612a 72%, #6b4a1d 86%, #4f3211 100%);
   --gold-metal-light: linear-gradient(108deg, #8c682f 0%, #c39d57 26%, #f3dda5 47%, #fff8df 52%, #d9b875 65%, #a27c41 82%, #7e5e2c 100%);
+  --wordmark-metal: linear-gradient(110deg, #041134 0%, #041134 43%, #4f3211 46%, #6b4f23 47.5%, #886127 49%, #9a7132 50%, #a57b39 51.3%, #9a7132 52.5%, #886127 54%, #6b4f23 56%, #4f3211 57.5%, #041134 60%, #041134 100%);
   --serif: "Bodoni Moda Variable", "Bodoni MT", "Times New Roman", serif;
   --sans: "Manrope Variable", "Avenir Next", "Segoe UI", sans-serif;
   --wrap: 1320px;
@@ -526,19 +527,7 @@ main,
 
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   .wordmark__text {
-    background: linear-gradient(
-      110deg,
-      #041134 0%,
-      #041134 43%,
-      #6d4d22 46%,
-      #a27a3c 48.5%,
-      #e2c88b 50.4%,
-      #fff1ca 51.3%,
-      #bb9150 54%,
-      #765524 57%,
-      #041134 60%,
-      #041134 100%
-    );
+    background: var(--wordmark-metal);
     background-size: 300% 100%;
     background-position: 0% 50%;
     -webkit-background-clip: text;

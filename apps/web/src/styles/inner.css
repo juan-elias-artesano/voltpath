@@ -910,6 +910,72 @@
 }
 
 /* ————————————————————————————————
+   Shared editorial components (Callout / AffiliateLink)
+   ———————————————————————————————— */
+
+.callout {
+  margin: 1.8rem 0;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--cobalt-light);
+  border-radius: 0 16px 16px 0;
+  background: linear-gradient(135deg, rgba(228, 238, 255, 0.78), rgba(255, 255, 255, 0.52));
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.72;
+}
+
+.callout strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--gold-ink);
+  font-family: var(--sans);
+  font-size: 8.5px;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.callout p:last-child,
+.callout ul:last-child {
+  margin-bottom: 0;
+}
+
+.callout--note {
+  border-left-color: var(--cobalt-light);
+}
+
+.callout--prelaunch {
+  border-color: rgba(165, 126, 61, 0.45);
+  border-left-color: var(--gold-2);
+  background: linear-gradient(135deg, rgba(246, 231, 193, 0.55), rgba(255, 255, 255, 0.62));
+}
+
+.callout--warning {
+  border-color: rgba(179, 54, 45, 0.38);
+  border-left-color: #b3362d;
+  background: linear-gradient(135deg, rgba(252, 240, 234, 0.9), rgba(255, 255, 255, 0.58));
+}
+
+.affiliate-reference {
+  display: inline;
+}
+
+.affiliate-reference a {
+  color: var(--cobalt);
+  text-underline-offset: 3px;
+}
+
+.affiliate-reference small {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+
+/* ————————————————————————————————
    Calculators (logic untouched; visual layer only)
    ———————————————————————————————— */
 
@@ -1775,5 +1841,35 @@
 
   .prose {
     max-width: none;
+  }
+
+  .hero__title em,
+  .section-title em,
+  .section-title--light em,
+  .invitation__title em,
+  .not-found__code,
+  .wordmark__text,
+  .brand--footer .wordmark__text {
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    color: var(--gold-ink) !important;
+    -webkit-text-fill-color: var(--gold-ink) !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .hero__title em,
+  .section-title em,
+  .section-title--light em,
+  .invitation__title em,
+  .not-found__code,
+  .wordmark__text,
+  .brand--footer .wordmark__text {
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    color: CanvasText !important;
+    -webkit-text-fill-color: CanvasText !important;
   }
 }

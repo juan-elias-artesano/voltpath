@@ -129,3 +129,30 @@ test("key public pages do not overflow at mobile, tablet and desktop widths", as
     }
   }
 });
+
+test("gradient headings fall back to readable solid text when colour/background is constrained", async ({ page }) => {
+  await page.goto("/");
+  const heading = page.locator("h1 em");
+
+  await page.emulateMedia({ media: "print" });
+  const printStyle = await heading.evaluate((node) => {
+    const style = getComputedStyle(node);
+    return {
+      fill: style.getPropertyValue("-webkit-text-fill-color"),
+      background: style.backgroundImage
+    };
+  });
+  expect(printStyle.fill).not.toMatch(/rgba\(0, 0, 0, 0\)|transparent/);
+  expect(printStyle.background).toBe("none");
+
+  await page.emulateMedia({ media: "screen", forcedColors: "active" });
+  const forcedStyle = await heading.evaluate((node) => {
+    const style = getComputedStyle(node);
+    return {
+      fill: style.getPropertyValue("-webkit-text-fill-color"),
+      background: style.backgroundImage
+    };
+  });
+  expect(forcedStyle.fill).not.toMatch(/rgba\(0, 0, 0, 0\)|transparent/);
+  expect(forcedStyle.background).toBe("none");
+});
