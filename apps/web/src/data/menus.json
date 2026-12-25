@@ -1,0 +1,23 @@
+{
+  "primary": [
+    { "label": "Solar", "href": "/solar/" },
+    { "label": "Battery storage", "href": "/battery-storage/" },
+    { "label": "Backup power", "href": "/backup-power/" },
+    { "label": "Calculators", "href": "/tools/" },
+    { "label": "Guides", "href": "/guides/" }
+  ],
+  "footer": [
+    { "label": "Solar", "href": "/solar/" },
+    { "label": "Battery storage", "href": "/battery-storage/" },
+    { "label": "Backup power", "href": "/backup-power/" },
+    { "label": "Energy efficiency", "href": "/energy-efficiency/" },
+    { "label": "Calculators", "href": "/tools/" },
+    { "label": "All guides", "href": "/guides/" },
+    { "label": "About", "href": "/about/" },
+    { "label": "Editorial policy", "href": "/editorial-policy/" },
+    { "label": "Affiliate disclosure", "href": "/affiliate-disclosure/" },
+    { "label": "Privacy", "href": "/privacy/" },
+    { "label": "Terms", "href": "/terms/" },
+    { "label": "Contact", "href": "/contact/" }
+  ]
+}

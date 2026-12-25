@@ -1,0 +1,152 @@
+---
+import { TOPICS } from "@voltpath/content-model";
+
+import EnergyDiagram from "../components/EnergyDiagram.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import ToolCard from "../components/ToolCard.astro";
+import TopicCard from "../components/TopicCard.astro";
+import { SITE } from "../data/site";
+import { TOOLS } from "../data/tools";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Home energy decisions that add up" description={SITE.description}>
+  <section class="shell home-hero">
+    <div class="home-hero__copy">
+      <p class="eyebrow">Independent UK home energy guide</p>
+      <h1 class="display">
+        Home energy decisions that <em>add up.</em>
+      </h1>
+      <p class="home-hero__lede">
+        Solar, batteries and backup power are big purchases with too many moving parts.
+        VoltPath makes the numbers visible — so you can judge a system before someone
+        sells you one.
+      </p>
+      <div class="hero-actions">
+        <a class="button button--primary" href="/tools/">
+          Start with your numbers <span class="button__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="button button--secondary" href="/guides/">Read the guides</a>
+      </div>
+      <ul class="hero-principles" aria-label="How VoltPath works">
+        <li>Inputs shown, not hidden</li>
+        <li>No sponsored rankings</li>
+        <li>Built for UK homes</li>
+      </ul>
+    </div>
+    <EnergyDiagram />
+  </section>
+
+  <section class="shell" aria-label="Our approach">
+    <div class="principles">
+      <div class="principle">
+        <span class="principle__number">01</span>
+        <div>
+          <h2>Useful numbers first</h2>
+          <p>
+            Start with load, capacity, efficiency and tariffs — not a sales headline.
+            Every calculator shows its assumptions.
+          </p>
+        </div>
+      </div>
+      <div class="principle">
+        <span class="principle__number">02</span>
+        <div>
+          <h2>Read the assumptions</h2>
+          <p>
+            A payback figure is only as good as the inputs behind it. We make the limits
+            of each estimate explicit.
+          </p>
+        </div>
+      </div>
+      <div class="principle">
+        <span class="principle__number">03</span>
+        <div>
+          <h2>Check before you buy</h2>
+          <p>
+            Guides are written to help you ask a qualified installer better questions
+            and recognise a weak quote.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell section" aria-labelledby="tools-title">
+    <SectionHeading
+      eyebrow="Calculators"
+      title="Start with your <em>numbers.</em>"
+      linkHref="/tools/"
+      linkLabel="All calculators"
+    >
+      Three free tools for the questions that come before a quote. Nothing is sent to a
+      server, and every assumption stays on screen.
+    </SectionHeading>
+    <div class="tools-grid">
+      {TOOLS.map((tool) => <ToolCard tool={tool} />)}
+    </div>
+  </section>
+
+  <section class="shell section" aria-labelledby="topics-title">
+    <SectionHeading
+      eyebrow="Understand the system"
+      title="Four topics. <em>One energy plan.</em>"
+      linkHref="/guides/"
+      linkLabel="All guides"
+    >
+      Generation, storage, backup and demand are connected. Pick the part of the puzzle
+      you need to understand first.
+    </SectionHeading>
+    <div class="topics-grid">
+      {TOPICS.map((topic, index) => <TopicCard topic={topic} index={index} />)}
+    </div>
+  </section>
+
+  <section class="shell">
+    <div class="trust-band on-dark">
+      <div class="trust-band__copy">
+        <p class="eyebrow">The editorial standard</p>
+        <h2 class="section-title">Clear about what is known — and what is not.</h2>
+        <p>
+          VoltPath is an independent editorial project. We favour primary sources,
+          worked examples and plainly labelled estimates over confident-sounding claims.
+        </p>
+        <a class="button button--secondary" href="/editorial-policy/">
+          Read our editorial policy <span class="button__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="trust-band__list">
+        <ol>
+          <li>
+            <span>01</span>
+            <div>
+              <strong>No invented experience</strong>
+              <p>We do not pretend to have tested equipment we have not tested.</p>
+            </div>
+          </li>
+          <li>
+            <span>02</span>
+            <div>
+              <strong>Calculations you can inspect</strong>
+              <p>Formulas and assumptions are visible alongside the result.</p>
+            </div>
+          </li>
+          <li>
+            <span>03</span>
+            <div>
+              <strong>Commercial links, clearly marked</strong>
+              <p>No affiliate relationship is active at launch. If that changes, we will say so.</p>
+            </div>
+          </li>
+          <li>
+            <span>04</span>
+            <div>
+              <strong>Corrections welcome</strong>
+              <p>Spotted an error? Tell us through the public repository.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

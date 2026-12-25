@@ -1,0 +1,33 @@
+---
+import type { TOPICS } from "@voltpath/content-model";
+
+type Topic = (typeof TOPICS)[number];
+
+interface Props {
+  topic: Topic;
+  index: number;
+}
+
+const { topic, index } = Astro.props;
+const accents: Record<string, string> = {
+  solar: "#eed69b",
+  "battery-storage": "#e3b797",
+  "backup-power": "#b9d7d6",
+  "energy-efficiency": "#c9e0b1"
+};
+---
+
+<a
+  class="topic-card"
+  data-topic={topic.slug}
+  href={`/${topic.slug}/`}
+  style={`--accent: ${accents[topic.slug] ?? "#d7f36b"}`}
+>
+  <div class="topic-card__content">
+    <span class="topic-card__number">0{index + 1} / 04</span>
+    <h3>{topic.name}</h3>
+    <p>{topic.description}</p>
+  </div>
+  <div class="topic-card__graphic" aria-hidden="true"></div>
+  <span class="topic-card__arrow" aria-hidden="true">↗</span>
+</a>

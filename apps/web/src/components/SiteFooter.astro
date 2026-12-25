@@ -1,0 +1,55 @@
+---
+import { menuConfigSchema } from "@voltpath/content-model";
+
+import rawMenus from "../data/menus.json";
+import Logo from "./Logo.astro";
+
+const menus = menuConfigSchema.parse(rawMenus);
+const explore = menus.footer.slice(0, 6);
+const trust = menus.footer.slice(6);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer on-dark">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <Logo inverse />
+        <p>
+          Independent, UK-first home energy guides and calculators. Clear inputs, visible
+          assumptions and no sponsored rankings.
+        </p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            {
+              explore.map((item) => (
+                <li>
+                  <a href={item.href}>{item.label}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <h2>Trust & policies</h2>
+          <ul>
+            {
+              trust.map((item) => (
+                <li>
+                  <a href={item.href}>{item.label}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© {year} VoltPath. Independent editorial project. Pre-launch edition.</p>
+      <p>General information and estimates only — not a quote or installation design.</p>
+    </div>
+  </div>
+</footer>

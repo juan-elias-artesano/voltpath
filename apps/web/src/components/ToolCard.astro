@@ -1,0 +1,22 @@
+---
+import type { ToolDefinition } from "../data/tools";
+
+interface Props {
+  tool: ToolDefinition;
+}
+
+const { tool } = Astro.props;
+---
+
+<a class="tool-card" href={tool.path}>
+  <div class="tool-card__top">
+    <span class="tool-card__number">{tool.number}</span>
+    <span>{tool.eyebrow}</span>
+  </div>
+  <h3>{tool.name}</h3>
+  <p>{tool.description}</p>
+  <div class="tool-card__cta">
+    <span>Open calculator</span>
+    <span aria-hidden="true">→</span>
+  </div>
+</a>

@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Page not found"
+  description="The page you requested could not be found. Browse VoltPath guides, calculators and topic hubs instead."
+  noindex
+>
+  <section class="shell not-found">
+    <div>
+      <p class="eyebrow" style="justify-content:center">Error 404</p>
+      <p class="not-found__code" aria-hidden="true">404</p>
+      <h1 class="page-title">That path has gone off-grid.</h1>
+      <p>
+        The page may have moved, or the address may be mistyped. Try one of these
+        starting points instead.
+      </p>
+      <div class="hero-actions" style="justify-content:center">
+        <a class="button button--primary" href="/">Back to home</a>
+        <a class="button button--secondary" href="/guides/">Browse guides</a>
+        <a class="button button--secondary" href="/tools/">Open calculators</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

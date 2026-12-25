@@ -1,0 +1,44 @@
+---
+import { menuConfigSchema } from "@voltpath/content-model";
+
+import rawMenus from "../data/menus.json";
+import Logo from "./Logo.astro";
+
+const menus = menuConfigSchema.parse(rawMenus);
+const path = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <Logo />
+    <nav class="nav-desktop" aria-label="Primary navigation">
+      <ul>
+        {
+          menus.primary.map((item) => (
+            <li>
+              <a href={item.href} aria-current={path === item.href ? "page" : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <details class="mobile-nav">
+      <summary>Menu</summary>
+      <nav class="mobile-nav__panel" aria-label="Mobile navigation">
+        <ul>
+          {
+            menus.primary.map((item) => (
+              <li>
+                <a href={item.href} aria-current={path === item.href ? "page" : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>

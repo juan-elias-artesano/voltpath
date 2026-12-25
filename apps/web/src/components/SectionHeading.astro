@@ -1,0 +1,25 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  linkHref?: string;
+  linkLabel?: string;
+}
+
+const { eyebrow, title, linkHref, linkLabel } = Astro.props;
+---
+
+<div class="section-heading">
+  <div class="section-heading__copy">
+    <p class="eyebrow">{eyebrow}</p>
+    <h2 class="section-title" set:html={title} />
+    <p class="lead"><slot /></p>
+  </div>
+  {
+    linkHref && linkLabel ? (
+      <a class="text-link section-heading__link" href={linkHref}>
+        {linkLabel} <span aria-hidden="true">→</span>
+      </a>
+    ) : null
+  }
+</div>
