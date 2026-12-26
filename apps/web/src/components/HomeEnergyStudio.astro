@@ -25,7 +25,8 @@ const d = STUDIO_DEFAULTS;
   <div class="studio-grid">
     <form class="studio-form" data-studio-form novalidate>
       <fieldset class="studio-fieldset">
-        <legend><span class="studio-step">01</span> The array brief</legend>
+        <legend class="sr-only">The array brief</legend>
+        <h3 class="studio-fieldset__title"><span class="studio-step">01</span> The array brief</h3>
         <div class="studio-fields">
           <NumberField
             idPrefix="studio"
@@ -63,7 +64,8 @@ const d = STUDIO_DEFAULTS;
       </fieldset>
 
       <fieldset class="studio-fieldset">
-        <legend><span class="studio-step">02</span> Storage &amp; essentials</legend>
+        <legend class="sr-only">Storage &amp; essentials</legend>
+        <h3 class="studio-fieldset__title"><span class="studio-step">02</span> Storage &amp; essentials</h3>
         <div class="studio-fields">
           <NumberField
             idPrefix="studio"
@@ -101,7 +103,8 @@ const d = STUDIO_DEFAULTS;
       </fieldset>
 
       <fieldset class="studio-fieldset studio-fieldset--heating">
-        <legend><span class="studio-step">03</span> The whole-home lens</legend>
+        <legend class="sr-only">The whole-home lens</legend>
+        <h3 class="studio-fieldset__title"><span class="studio-step">03</span> The whole-home lens</h3>
         <label class="studio-check">
           <input type="checkbox" name="electrifyHeating" checked data-heating-toggle />
           <span>Compare replacing gas heating and hot water with a heat pump</span>

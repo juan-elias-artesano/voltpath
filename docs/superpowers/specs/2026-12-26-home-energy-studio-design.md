@@ -44,7 +44,7 @@ Sources to link from the essay: Ofgem price cap page; Energy Saving Trust solar 
 ## The Home Energy Studio
 
 - Path `/tools/home-energy-studio/`, also featured from home/tools with a Studio promo card, but not forced into the four-card instrument grid.
-- Single page, two-column desktop (`studio-form` left, sticky `studio-board` right), single column mobile. On mobile, submit “Draw the system” scrolls/focuses the result.
+- Single page, two-column desktop (`studio-form` left, `studio-board` right in normal flow — it scrolls with the page and never floats over the form), single column mobile. On mobile, submit “Draw the system” scrolls/focuses the result.
 - Sections:
   1. **Array brief**: target kWp, panel rating W, panel area m², expected annual yield kWh/kWp (default 950; hint says use installer/PVGIS/MCS figure; range 300–2,000).
   2. **Storage & essentials**: battery capacity kWh (13.5), usable depth % (90), round-trip efficiency % (90), essential average load W (800). Uses the same physics as the battery calculator; runtime is energy-only.

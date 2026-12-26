@@ -117,3 +117,37 @@ test("new tool and guide pages only link to public routes that resolve", async (
     }
   }
 });
+
+test("Studio card headings sit inside their cards with one consistent alignment", async ({ page }) => {
+  await page.goto("/tools/home-energy-studio/");
+  const titles = page.locator(".studio-fieldset__title");
+  await expect(titles).toHaveCount(3);
+  const offsets = await titles.evaluateAll((nodes) =>
+    nodes.map((node) => {
+      const fieldset = node.closest("fieldset");
+      if (!fieldset) return Number.NaN;
+      return node.getBoundingClientRect().top - fieldset.getBoundingClientRect().top;
+    })
+  );
+  for (const offset of offsets) {
+    expect(offset).toBeGreaterThan(8);
+    expect(offset).toBeLessThan(40);
+  }
+  expect(Math.max(...offsets) - Math.min(...offsets)).toBeLessThanOrEqual(1);
+});
+
+test("the Studio architecture board scrolls with the page instead of sticking under the header", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/tools/home-energy-studio/");
+  const board = page.locator(".studio-board");
+  // Let the condensing header settle first so this measures board behaviour, not the header height change.
+  await page.evaluate(() => window.scrollTo(0, 520));
+  await page.waitForTimeout(500);
+  const before = await board.evaluate((node) => node.getBoundingClientRect().top + window.scrollY);
+  await page.evaluate(() => window.scrollTo(0, 900));
+  await page.waitForTimeout(250);
+  const after = await board.evaluate((node) => node.getBoundingClientRect().top + window.scrollY);
+  expect(Math.abs(after - before)).toBeLessThanOrEqual(2);
+  const position = await board.evaluate((node) => getComputedStyle(node).position);
+  expect(position).toBe("relative");
+});

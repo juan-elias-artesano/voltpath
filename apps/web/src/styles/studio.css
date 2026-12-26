@@ -61,7 +61,7 @@
 .studio-fieldset {
   min-width: 0;
   margin: 0;
-  padding: 13px 19px 19px;
+  padding: 17px 19px 19px;
   border: 1px solid rgba(4, 17, 52, 0.11);
   border-radius: 19px;
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(238, 245, 255, 0.8));
@@ -70,12 +70,12 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.88);
 }
 
-.studio-fieldset > legend {
+.studio-fieldset__title {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  padding: 0 8px;
-  margin-left: -4px;
+  margin: 0;
+  padding: 0;
   color: var(--ink);
   font-family: var(--serif);
   font-size: 1.4rem;
@@ -177,9 +177,7 @@
 }
 
 .studio-board {
-  position: sticky;
-  top: 82px;
-  z-index: 2;
+  position: relative;
   overflow: hidden;
   padding: 21px 22px 17px;
   border: 1px solid rgba(207, 173, 109, 0.32);
@@ -728,10 +726,6 @@
     grid-template-columns: 1fr;
   }
 
-  .studio-board {
-    position: static;
-  }
-
   .studio-form {
     width: min(100%, 640px);
   }
@@ -844,7 +838,7 @@
   }
 
   .studio-board {
-    position: static;
+    position: relative;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
     break-inside: avoid;
