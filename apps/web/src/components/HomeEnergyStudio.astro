@@ -1,0 +1,400 @@
+---
+import { STUDIO_DEFAULTS, planHomeEnergy, studioCopy } from "../lib/home-energy-studio";
+import NumberField from "./NumberField.astro";
+
+const example = planHomeEnergy(STUDIO_DEFAULTS);
+if (!example.ok) throw new Error("The Home Energy Studio example must be valid.");
+
+const copy = studioCopy(example.value, STUDIO_DEFAULTS);
+const d = STUDIO_DEFAULTS;
+---
+
+<div class="studio" data-studio-root>
+  <div class="studio-topline">
+    <div>
+      <p class="studio-kicker"><span>Plan Nº 01</span> · Portable, private, illustrative</p>
+      <p class="studio-status" data-studio-status role="status" aria-live="polite">
+        Example home shown. Change the brief, then draw the system.
+      </p>
+    </div>
+    <button class="button button--secondary button--small studio-print" type="button" data-studio-print>
+      Print / save plan <span aria-hidden="true">↗</span>
+    </button>
+  </div>
+
+  <div class="studio-grid">
+    <form class="studio-form" data-studio-form novalidate>
+      <fieldset class="studio-fieldset">
+        <legend><span class="studio-step">01</span> The array brief</legend>
+        <div class="studio-fields">
+          <NumberField
+            idPrefix="studio"
+            name="targetKwp"
+            label="Desired array size"
+            unit="kWp"
+            value={String(d.targetKwp)}
+            hint="Peak DC capacity you want from the panels."
+          />
+          <NumberField
+            idPrefix="studio"
+            name="panelPowerW"
+            label="Panel rating"
+            unit="W"
+            value={String(d.panelPowerW)}
+            hint="Nameplate rating from one module's datasheet."
+          />
+          <NumberField
+            idPrefix="studio"
+            name="panelAreaM2"
+            label="Panel area"
+            unit="m²"
+            value={String(d.panelAreaM2)}
+            hint="Module area, before access and fire clearances."
+          />
+          <NumberField
+            idPrefix="studio"
+            name="yieldKwhPerKwp"
+            label="Expected annual yield"
+            unit="kWh/kWp"
+            value={String(d.yieldKwhPerKwp)}
+            hint="Use an installer's MCS/PVGIS estimate for your site."
+          />
+        </div>
+      </fieldset>
+
+      <fieldset class="studio-fieldset">
+        <legend><span class="studio-step">02</span> Storage &amp; essentials</legend>
+        <div class="studio-fields">
+          <NumberField
+            idPrefix="studio"
+            name="batteryKwh"
+            label="Battery capacity"
+            unit="kWh"
+            value={String(d.batteryKwh)}
+            hint="Nominal figure from a quote or datasheet."
+          />
+          <NumberField
+            idPrefix="studio"
+            name="dodPct"
+            label="Depth of discharge"
+            unit="%"
+            value={String(d.dodPct)}
+            hint="Share of capacity normally available to use."
+          />
+          <NumberField
+            idPrefix="studio"
+            name="efficiencyPct"
+            label="Round-trip efficiency"
+            unit="%"
+            value={String(d.efficiencyPct)}
+            hint="Energy returned after charging and discharging losses."
+          />
+          <NumberField
+            idPrefix="studio"
+            name="loadW"
+            label="Essential average load"
+            unit="W"
+            value={String(d.loadW)}
+            hint="Backed-up circuits averaged over the period, not the peak."
+          />
+        </div>
+      </fieldset>
+
+      <fieldset class="studio-fieldset studio-fieldset--heating">
+        <legend><span class="studio-step">03</span> The whole-home lens</legend>
+        <label class="studio-check">
+          <input type="checkbox" name="electrifyHeating" checked data-heating-toggle />
+          <span>Compare replacing gas heating and hot water with a heat pump</span>
+        </label>
+        <p class="studio-check__hint">
+          Optional. This uses annual energy only; it excludes standing charges, capital cost,
+          grants and hot-water changes.
+        </p>
+
+        <fieldset class="studio-heating-fields" data-heating-fields>
+          <legend class="sr-only">Gas boiler and heat pump assumptions</legend>
+          <div class="studio-fields">
+            <NumberField
+              idPrefix="studio"
+              name="annualGasKwh"
+              label="Annual gas use"
+              unit="kWh"
+              value={String(d.annualGasKwh)}
+              hint="From a recent bill, for heating and hot water."
+            />
+            <NumberField
+              idPrefix="studio"
+              name="boilerEfficiencyPct"
+              label="Current boiler efficiency"
+              unit="%"
+              value={String(d.boilerEfficiencyPct)}
+              hint="Older boilers can be nearer 75%; modern condensing boilers about 85–90%."
+            />
+            <NumberField
+              idPrefix="studio"
+              name="heatPumpScop"
+              label="Heat-pump seasonal performance"
+              unit="SCoP"
+              value={String(d.heatPumpScop)}
+              hint="Units of heat per unit of electricity, averaged over a year. Government analysis assumes 2.8."
+            />
+            <NumberField
+              idPrefix="studio"
+              name="gasRatePence"
+              label="Gas tariff"
+              unit="p/kWh"
+              value={String(d.gasRatePence)}
+              hint="Your own unit rate. Example: Ofgem cap average, 1 Oct–31 Dec 2026."
+            />
+            <NumberField
+              idPrefix="studio"
+              name="electricityRatePence"
+              label="Electricity tariff"
+              unit="p/kWh"
+              value={String(d.electricityRatePence)}
+              hint="Your own unit rate. Example: Ofgem cap average, 1 Oct–31 Dec 2026."
+              wide
+            />
+          </div>
+        </fieldset>
+      </fieldset>
+
+      <div class="studio-actions">
+        <button class="button button--primary" type="submit">
+          Draw the system <span class="button__arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="button button--secondary" type="reset">Reset example</button>
+      </div>
+      <p class="studio-privacy">
+        Runs entirely in your browser. No account, no upload, no saved inputs. This is a
+        planning sketch — not a quotation, electrical design or a promise from any installer.
+      </p>
+    </form>
+
+    <div class="studio-output" data-studio-result tabindex="-1">
+      <div class="studio-board">
+        <header class="studio-board__bar">
+          <span class="mono-label">System study <b>Nº 01</b></span>
+          <span class="illustrative-tag"><i aria-hidden="true"></i>Illustrative · not an electrical design</span>
+        </header>
+
+        <div class="studio-diagram-scroll" tabindex="0" role="group" aria-label="Scrollable home energy architecture sketch">
+          <svg
+            class="studio-diagram"
+            viewBox="0 0 960 604"
+            role="img"
+            aria-label={copy.diagramLabel}
+            data-studio-diagram
+          >
+            <title>Home energy architecture sketch</title>
+            <defs>
+              <linearGradient id="studio-box-fill" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#0b2354" />
+                <stop offset="1" stop-color="#041134" />
+              </linearGradient>
+              <linearGradient id="studio-hub-fill" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#123486" />
+                <stop offset="0.55" stop-color="#06204f" />
+                <stop offset="1" stop-color="#041134" />
+              </linearGradient>
+              <marker id="studio-arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M0 0L10 5L0 10Z" fill="#d4b36d" />
+              </marker>
+              <marker id="studio-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M0 0L10 5L0 10Z" fill="#7d94ff" />
+              </marker>
+              <radialGradient id="studio-board-glow" cx="52%" cy="47%" r="58%">
+                <stop offset="0" stop-color="#002dff" stop-opacity="0.2" />
+                <stop offset="1" stop-color="#002dff" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <rect x="0" y="0" width="960" height="604" fill="url(#studio-board-glow)" />
+            <circle cx="470" cy="300" r="286" class="studio-diagram__halo" />
+            <circle cx="470" cy="300" r="234" class="studio-diagram__halo studio-diagram__halo--inner" />
+
+            <!-- Connections (drawn before nodes so the boxes sit on top) -->
+            <path d="M284 119 C 312 119, 322 164, 340 222" class="flow flow--dc" marker-end="url(#studio-arrow-gold)" />
+            <path d="M284 428 C 312 428, 322 362, 340 322" class="flow flow--dc" marker-start="url(#studio-arrow-gold)" marker-end="url(#studio-arrow-gold)" />
+            <path d="M600 250 H 694" class="flow flow--ac" marker-end="url(#studio-arrow-blue)" />
+            <path d="M815 149 V 194" class="flow flow--ac" marker-start="url(#studio-arrow-blue)" marker-end="url(#studio-arrow-blue)" />
+            <path d="M815 306 V 340" class="flow flow--ac" marker-end="url(#studio-arrow-blue)" />
+            <path d="M470 364 V 508 H 694" class="flow flow--backup" marker-end="url(#studio-arrow-gold)" />
+
+            <text x="300" y="162" class="studio-flow-label" text-anchor="middle">DC</text>
+            <text x="304" y="351" class="studio-flow-label" text-anchor="middle">DC</text>
+            <text x="647" y="238" class="studio-flow-label" text-anchor="middle">AC</text>
+            <text x="831" y="176" class="studio-flow-label">AC</text>
+            <text x="831" y="327" class="studio-flow-label">AC</text>
+            <text x="570" y="495" class="studio-flow-label" text-anchor="middle">Backup AC</text>
+
+            <!-- Solar array -->
+            <g class="studio-node">
+              <rect x="24" y="44" width="260" height="150" rx="18" class="studio-node__box" />
+              <circle cx="50" cy="67" r="3" class="studio-node__dot" />
+              <text x="62" y="72" class="studio-node__title">SOLAR ARRAY</text>
+              <text x="44" y="116" class="studio-node__value" data-plan="svgPanels">{copy.svgPanels}</text>
+              <text x="44" y="143" class="studio-node__detail" data-plan="svgArrayDetail">{copy.svgArrayDetail}</text>
+              <text x="44" y="169" class="studio-node__micro" data-plan="svgStrings">{copy.svgStrings}</text>
+            </g>
+
+            <!-- Battery -->
+            <g class="studio-node">
+              <rect x="24" y="350" width="260" height="150" rx="18" class="studio-node__box" />
+              <circle cx="50" cy="373" r="3" class="studio-node__dot" />
+              <text x="62" y="378" class="studio-node__title">BATTERY</text>
+              <text x="44" y="421" class="studio-node__value" data-plan="svgBattery">{copy.svgBattery}</text>
+              <text x="44" y="448" class="studio-node__detail" data-plan="svgBatteryDetail">{copy.svgBatteryDetail}</text>
+              <text x="44" y="474" class="studio-node__micro">Stores midday surplus for later</text>
+            </g>
+
+            <!-- Hybrid inverter hub -->
+            <g class="studio-node">
+              <rect x="340" y="194" width="260" height="170" rx="20" class="studio-node__box studio-node__box--hub" />
+              <circle cx="470" cy="220" r="4" class="studio-node__dot" />
+              <text x="470" y="238" class="studio-node__title" text-anchor="middle">THE HUB</text>
+              <text x="470" y="276" class="studio-node__value studio-node__value--hub" text-anchor="middle">Hybrid inverter</text>
+              <text x="470" y="298" class="studio-node__detail" text-anchor="middle">MPPT · battery · backup · export</text>
+              <text x="470" y="319" class="studio-node__micro" text-anchor="middle">Model, rating &amp; protection: installer</text>
+              <text x="470" y="338" class="studio-node__micro" text-anchor="middle">Grid-tied system</text>
+            </g>
+
+            <!-- Grid connection -->
+            <g class="studio-node">
+              <rect x="694" y="44" width="242" height="105" rx="18" class="studio-node__box" />
+              <circle cx="718" cy="66" r="3" class="studio-node__dot" />
+              <text x="728" y="71" class="studio-node__title">GRID CONNECTION</text>
+              <text x="714" y="105" class="studio-node__value studio-node__value--small">Import · export</text>
+              <text x="714" y="129" class="studio-node__detail">Smart meter &amp; DNO</text>
+            </g>
+
+            <!-- Home -->
+            <g class="studio-node">
+              <rect x="694" y="194" width="242" height="112" rx="18" class="studio-node__box" />
+              <circle cx="718" cy="216" r="3" class="studio-node__dot" />
+              <text x="728" y="221" class="studio-node__title">HOME CONSUMER UNIT</text>
+              <text x="714" y="253" class="studio-node__value studio-node__value--small">The house</text>
+              <text x="714" y="278" class="studio-node__detail">Lights · appliances · EV</text>
+            </g>
+
+            <!-- Planned heat pump (hidden when the heating lens is off) -->
+            <g class="studio-node" data-heat-pump-node>
+              <rect x="694" y="340" width="242" height="94" rx="18" class="studio-node__box studio-node__box--heat" />
+              <circle cx="718" cy="360" r="3" class="studio-node__dot" />
+              <text x="728" y="365" class="studio-node__title" data-plan="svgHeating">{copy.svgHeating}</text>
+              <text x="714" y="390" class="studio-node__detail" data-plan="svgHeatingDetail">{copy.svgHeatingDetail}</text>
+              <text x="714" y="410" class="studio-node__micro">From annual gas use, boiler efficiency &amp; SCoP</text>
+            </g>
+
+            <!-- Essential loads -->
+            <g class="studio-node">
+              <rect x="694" y="455" width="242" height="111" rx="18" class="studio-node__box" />
+              <circle cx="718" cy="477" r="3" class="studio-node__dot" />
+              <text x="728" y="482" class="studio-node__title">ESSENTIAL CIRCUITS</text>
+              <text x="714" y="510" class="studio-node__value studio-node__value--small">Backup supply</text>
+              <text x="714" y="534" class="studio-node__detail" data-plan="svgBackupDetail">{copy.svgBackupDetail}</text>
+              <text x="714" y="555" class="studio-node__micro">Changeover, earthing &amp; circuits: installer</text>
+            </g>
+          </svg>
+        </div>
+        <p class="studio-board__caption">
+          <span>How to read it</span> Gold lines are DC or backup routes; blue lines are AC.
+          Arrows show energy direction, not cable sizes or switching arrangements.
+        </p>
+      </div>
+
+      <div class="studio-metrics" aria-label="Plan numbers">
+        <article class="studio-metric">
+          <p class="studio-metric__label">Array</p>
+          <strong class="studio-metric__value" data-plan="panelCount">{copy.panelCount}</strong>
+          <p class="studio-metric__detail" data-plan="panelSub">{copy.panelSub}</p>
+        </article>
+        <article class="studio-metric">
+          <p class="studio-metric__label">Annual generation</p>
+          <strong class="studio-metric__value" data-plan="generation">{copy.generation}</strong>
+          <p class="studio-metric__detail" data-plan="generationSub">{copy.generationSub}</p>
+        </article>
+        <article class="studio-metric">
+          <p class="studio-metric__label">Storage</p>
+          <strong class="studio-metric__value" data-plan="battery">{copy.battery}</strong>
+          <p class="studio-metric__detail" data-plan="batterySub">{copy.batterySub}</p>
+        </article>
+        <article class="studio-metric studio-metric--heating">
+          <p class="studio-metric__label">Heating lens</p>
+          <strong class="studio-metric__value" data-plan="heating">{copy.heating}</strong>
+          <p class="studio-metric__detail" data-plan="heatingSub">{copy.heatingSub}</p>
+        </article>
+      </div>
+      <p class="studio-output__note">
+        Planning sketch only. A qualified MCS installer and electrician must design, survey,
+        calculate and certify the real system. No inputs leave this page.
+      </p>
+    </div>
+  </div>
+
+  <section class="studio-plan" aria-labelledby="studio-plan-title">
+    <div class="studio-plan__head">
+      <p class="eyebrow"><span class="eyebrow__num">Plan</span> From sketch to sign-off</p>
+      <h2 id="studio-plan-title">The order of the work matters.</h2>
+      <p>
+        This is the sequence a well-run project follows. The first two stages can change the
+        answers above; they are not afterthoughts.
+      </p>
+    </div>
+    <ol class="studio-plan__steps">
+      <li>
+        <span>01</span>
+        <div>
+          <h3>Fix the brief — and reduce demand first</h3>
+          <p>Check your real annual use, roof, heating need and what you want the system to power. Insulation and draught-proofing come before bigger kit.</p>
+        </div>
+      </li>
+      <li>
+        <span>02</span>
+        <div>
+          <h3>Survey the site, roof and heat loss</h3>
+          <p>An MCS installer checks usable roof area, structure, shading, fire access and a site-specific yield. For a heat pump, a room-by-room heat-loss survey and emitter plan come next.</p>
+        </div>
+      </li>
+      <li>
+        <span>03</span>
+        <div>
+          <h3>Design the system and clear the paperwork</h3>
+          <p>The installer chooses the inverter, MPPT window, protection, cable routes, battery controls and backup changeover. The DNO connection application, building regulations and any listed-building consent are checked.</p>
+        </div>
+      </li>
+      <li>
+        <span>04</span>
+        <div>
+          <h3>Install PV, inverter, battery and backup — if wanted</h3>
+          <p>Scaffold, mount the panels, fix the inverter and battery in a suitable location, wire the circuits, commission, test and hand over the certificates, monitoring and warranties.</p>
+        </div>
+      </li>
+      <li>
+        <span>05</span>
+        <div>
+          <h3>Only then electrify heat and hot water</h3>
+          <p>A heat-pump conversion needs its own survey, emitter/cylinder upgrades and grant-eligible installer. The gas boiler and connection should only be removed once the new system is commissioned and signed off.</p>
+        </div>
+      </li>
+    </ol>
+    <aside class="studio-plan__limits">
+      <h3>What this sketch cannot decide</h3>
+      <ul>
+        <li>Roof structure, wind loading, fire-setback distances and usable area.</li>
+        <li>String voltage against the inverter's MPPT range and temperature limits.</li>
+        <li>Inverter continuous/peak output, start-up surges and which circuits can be backed up.</li>
+        <li>Earthing, neutral/earth arrangement, changeover, RCD/DC protection and DNO approval.</li>
+        <li>Heat loss, insulation, radiator/underfloor emitters, hot-water cylinder and gas disconnection.</li>
+        <li>Grant eligibility, final price, maintenance, export tariffs and whether an EV or other big load can be shifted.</li>
+      </ul>
+      <p class="studio-plan__limits-note">
+        For the wider money question, read <a href="/guides/solar-payback-heat-pump-whole-home-uk/">why simple solar payback is not the whole story</a>.
+      </p>
+    </aside>
+  </section>
+</div>
+
+<script>
+  import "../scripts/studio-client.ts";
+</script>

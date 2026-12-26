@@ -1,0 +1,70 @@
+---
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<aside class:list={["studio-promo", { "studio-promo--compact": compact }]} aria-labelledby="studio-promo-title">
+  <div class="studio-promo__copy">
+    <p class="eyebrow eyebrow--gold"><span class="eyebrow__num">Studio</span> The Home Energy Studio</p>
+    <h2 id="studio-promo-title">The whole system, <em>drawn from your brief.</em></h2>
+    <p class="studio-promo__lede">
+      Start with the array you want, the storage you need and how you heat the house.
+      The Studio shows the panel count, the architecture sketch, the runtime and the route
+      to a signed-off system — before you ask for a quote.
+    </p>
+    <div class="studio-promo__actions">
+      <a class="btn btn--primary" href="/tools/home-energy-studio/">
+        Open the Studio
+        <svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8h12M9.5 4l4 4-4 4" /></svg>
+      </a>
+      <a class="link-underline link-underline--gold" href="/tools/solar-panel-count-calculator/">
+        Quick panel count
+        <svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8h12M9.5 4l4 4-4 4" /></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="studio-promo__art" aria-hidden="true">
+    <span class="studio-promo__orbit studio-promo__orbit--one"></span>
+    <span class="studio-promo__orbit studio-promo__orbit--two"></span>
+    <svg viewBox="0 0 420 280" role="presentation">
+      <defs>
+        <marker id="promo-arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10Z" fill="#d4b36d" />
+        </marker>
+        <marker id="promo-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10Z" fill="#7d94ff" />
+        </marker>
+      </defs>
+      <path d="M110 70 C 150 70, 160 116, 190 140" class="promo-flow promo-flow--dc" marker-end="url(#promo-arrow-gold)" />
+      <path d="M110 218 C 150 218, 160 180, 190 158" class="promo-flow promo-flow--dc" marker-start="url(#promo-arrow-gold)" marker-end="url(#promo-arrow-gold)" />
+      <path d="M280 149 H 336" class="promo-flow promo-flow--ac" marker-end="url(#promo-arrow-blue)" />
+      <g class="promo-node">
+        <rect x="18" y="42" width="106" height="56" rx="11" />
+        <text x="34" y="64" class="promo-kicker">PV ARRAY</text>
+        <text x="34" y="85" class="promo-value">6.3 kWp</text>
+      </g>
+      <g class="promo-node">
+        <rect x="18" y="192" width="106" height="56" rx="11" />
+        <text x="34" y="214" class="promo-kicker">BATTERY</text>
+        <text x="34" y="235" class="promo-value">13.5 kWh</text>
+      </g>
+      <g class="promo-node promo-node--hub">
+        <rect x="182" y="106" width="108" height="86" rx="13" />
+        <text x="236" y="132" class="promo-kicker" text-anchor="middle">THE HUB</text>
+        <text x="236" y="156" class="promo-value promo-value--serif" text-anchor="middle">Inverter</text>
+        <text x="236" y="174" class="promo-micro" text-anchor="middle">DC · AC · backup</text>
+      </g>
+      <g class="promo-node">
+        <rect x="324" y="90" width="80" height="78" rx="11" />
+        <text x="364" y="116" class="promo-kicker" text-anchor="middle">HOME</text>
+        <text x="364" y="139" class="promo-value promo-value--serif" text-anchor="middle">Use</text>
+        <text x="364" y="155" class="promo-micro" text-anchor="middle">or store</text>
+      </g>
+      <text x="140" y="104" class="promo-label" text-anchor="middle">DC</text>
+      <text x="304" y="136" class="promo-label" text-anchor="middle">AC</text>
+    </svg>
+  </div>
+</aside>

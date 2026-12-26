@@ -25,6 +25,9 @@ test("header condenses into a slim navy bar after scrolling and returns at the t
   await expect
     .poll(async () => header.evaluate((node) => getComputedStyle(node).backgroundColor))
     .toContain("4, 17, 52");
+  await expect
+    .poll(async () => header.evaluate((node) => Math.round(node.getBoundingClientRect().top)))
+    .toBe(0);
   const condensedHeight = await header.evaluate((node) => node.getBoundingClientRect().height);
   expect(condensedHeight).toBeLessThan(topHeight - 10);
   await expect(page.locator(".site-header .main-nav a").first()).toBeVisible();
@@ -48,6 +51,11 @@ test("desktop hero loads the optimised muted loop, while mobile only shows its p
   await expect
     .poll(() => video.evaluate((node: HTMLVideoElement) => node.readyState >= 2 && !node.paused))
     .toBe(true);
+
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect.poll(() => video.evaluate((node: HTMLVideoElement) => node.paused)).toBe(true);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect.poll(() => video.evaluate((node: HTMLVideoElement) => !node.paused)).toBe(true);
 });
 
 test("mobile does not request the brand film", async ({ page }) => {
@@ -95,7 +103,7 @@ test("homepage contains the Electric Porcelain hero and real calculator and guid
   await expect(page.locator("h1 em")).toContainText("considered.");
   await expect(page.locator(".site-header .main-nav a")).toHaveCount(5);
   const tools = page.locator(".tool-card");
-  await expect(tools).toHaveCount(3);
+  await expect(tools).toHaveCount(4);
   await expect(tools.first()).toHaveAttribute("href", "/tools/battery-runtime-calculator/");
   await expect(page.locator(".essay-card")).toHaveCount(3);
   await expect(page.locator('.essay-card a[href="/guides/"]')).toHaveCount(0);

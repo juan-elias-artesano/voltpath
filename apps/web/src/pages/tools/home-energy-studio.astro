@@ -1,0 +1,48 @@
+---
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import HomeEnergyStudio from "../../components/HomeEnergyStudio.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const site = Astro.site ?? new URL("http://localhost:4321");
+---
+
+<BaseLayout
+  title="Home Energy Studio — design the whole system"
+  description="Turn a solar, battery and whole-home heating brief into an architecture sketch, panel count, storage runtime and phased plan. A free planning studio from VoltPath, not an electrical design."
+  jsonLd={[
+    {
+      "@type": "WebApplication",
+      name: "VoltPath Home Energy Studio",
+      url: new URL("/tools/home-energy-studio/", site).toString(),
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Any modern browser",
+      browserRequirements: "Requires JavaScript",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" }
+    }
+  ]}
+>
+  <header class="shell page-intro">
+    <div class="page-intro__inner">
+      <Breadcrumbs
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Calculators", href: "/tools/" },
+          { label: "Home Energy Studio" }
+        ]}
+      />
+      <p class="eyebrow">The Home Energy Studio · From brief to architecture</p>
+      <h1 class="page-title">Design the whole system before you buy a single part.</h1>
+      <p class="lead">
+        Most calculators answer one question and leave you to assemble the rest. The Studio
+        takes your solar, storage and heating brief and draws the whole relationship: how
+        many panels, how the power flows, what the battery can carry, and where a heat pump
+        changes the arithmetic.
+      </p>
+    </div>
+  </header>
+
+  <section class="shell" aria-label="Home Energy Studio">
+    <HomeEnergyStudio />
+  </section>
+</BaseLayout>

@@ -1,0 +1,83 @@
+---
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import SolarPanelCountCalculator from "../../components/SolarPanelCountCalculator.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const site = Astro.site ?? new URL("http://localhost:4321");
+---
+
+<BaseLayout
+  title="Solar panels needed for your target kWp"
+  description="Estimate how many solar panels you need for a desired array size in kWp. Get the nearest whole-panel count, actual capacity, panel area and an indicative string split."
+  jsonLd={[
+    {
+      "@type": "WebApplication",
+      name: "VoltPath solar panel count calculator",
+      url: new URL("/tools/solar-panel-count-calculator/", site).toString(),
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Any modern browser",
+      browserRequirements: "Requires JavaScript",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" }
+    }
+  ]}
+>
+  <header class="shell page-intro">
+    <div class="page-intro__inner">
+      <Breadcrumbs
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Calculators", href: "/tools/" },
+          { label: "Panel count" }
+        ]}
+      />
+      <p class="eyebrow">Calculator 04 · Target kWp to panels</p>
+      <h1 class="page-title">How many solar panels make your target array?</h1>
+      <p class="lead">
+        Start with the peak array you have in mind. This works out the nearest whole-panel
+        count, the capacity you will actually have installed, and the roof area those modules
+        occupy at their datasheet size.
+      </p>
+    </div>
+  </header>
+
+  <section class="shell" aria-label="Solar panel count calculator">
+    <SolarPanelCountCalculator />
+
+    <div class="calculator-notes">
+      <div class="formula-panel">
+        <h2>The arithmetic</h2>
+        <p>
+          <span class="formula">panels = ceiling ( target kWp × 1,000 ÷ panel W )</span><br />
+          <span class="formula">actual kWp = panels × panel W ÷ 1,000</span><br />
+          <span class="formula">roof area = panels × panel area</span>
+        </p>
+        <p>
+          A 6 kWp target with 450 W modules needs 14 panels, which is actually 6.3 kWp. At
+          1.9 m² per module, that is 26.6 m² of panel area before any roof access or fire
+          clearance is added.
+        </p>
+      </div>
+      <div class="formula-panel">
+        <h2>Before you fix the count</h2>
+        <p>
+          The count does not prove the roof can take the array. An installer must check usable
+          area, roof condition, shading, mounting and fire-safety access. They also design the
+          strings around the module voltage and the inverter's MPPT window. The pairs shown
+          here are a planning sketch only — our{' '}
+          <a href="/tools/home-energy-studio/">Home Energy Studio</a> turns the same inputs
+          into a whole-home architecture.
+        </p>
+      </div>
+    </div>
+
+    <div class="calculator-next">
+      <p>Ready to see the panels, battery and heating as one system?</p>
+      <div class="hero-actions" style="margin:0">
+        <a class="button button--primary button--small" href="/tools/home-energy-studio/">
+          Open the Home Energy Studio <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

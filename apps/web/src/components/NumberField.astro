@@ -6,10 +6,11 @@ interface Props {
   value: string;
   hint?: string;
   wide?: boolean;
+  idPrefix?: string;
 }
 
-const { name, label, unit, value, hint, wide = false } = Astro.props;
-const id = `calc-${name}`;
+const { name, label, unit, value, hint, wide = false, idPrefix = "calc" } = Astro.props;
+const id = `${idPrefix}-${name}`;
 const errorId = `${id}-error`;
 const hintId = hint ? `${id}-hint` : undefined;
 const describedBy = [errorId, hintId].filter(Boolean).join(" ");

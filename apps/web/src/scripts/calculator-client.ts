@@ -8,6 +8,7 @@ import {
   parseNumber,
   type FieldErrors
 } from "../lib/calculators.ts";
+import { calculatePanelCount } from "../lib/solar-panels.ts";
 
 function clearErrors(form: HTMLFormElement): void {
   form.querySelectorAll<HTMLElement>("[data-field]").forEach((field) => {
@@ -156,6 +157,30 @@ function handleSubmit(event: SubmitEvent): void {
         self: formatKwh(result.value.selfConsumedKwh),
         export: formatKwh(result.value.exportedKwh),
         twenty: formatGBP(result.value.twentyYearNetGbp)
+      }
+    );
+    return;
+  }
+
+  if (kind === "panel-count") {
+    const result = calculatePanelCount({
+      targetKwp: readNumber(form, "targetKwp"),
+      panelPowerW: readNumber(form, "panelPowerW"),
+      panelAreaM2: readNumber(form, "panelAreaM2")
+    });
+    if (!result.ok) return showErrors(form, result.errors), setResult(root, "error");
+    const decimal = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 2 });
+    setResult(
+      root,
+      "ok",
+      {
+        value: `${result.value.panelCount} ${result.value.panelCount === 1 ? "panel" : "panels"}`,
+        label: "For the nearest whole-panel array"
+      },
+      {
+        actual: `${decimal.format(result.value.actualKwp)} kWp`,
+        area: `${decimal.format(result.value.roofAreaM2)} m²`,
+        strings: result.value.strings.join(" + ")
       }
     );
   }

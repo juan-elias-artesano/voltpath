@@ -31,6 +31,14 @@ const { tool } = Astro.props;
           <path class="glyph-gold" d="M36 24l10 20H26l10-20Z" />
           <path d="M36 31v11" />
         </svg>
+      ) : tool.slug === "solar-panel-count-calculator" ? (
+        <svg viewBox="0 0 72 72">
+          <circle cx="53" cy="17" r="7" />
+          <path d="M53 5v4M53 25v4M41 17h4M61 17h4M44.5 8.5l3 3M58.5 22.5l3 3M61.5 8.5l-3 3M47.5 22.5l-3 3" />
+          <rect x="9" y="25" width="42" height="33" rx="3" />
+          <path d="M23 25v33M37 25v33M9 41h42" />
+          <path class="glyph-gold" d="M14 47h4M28 47h4M42 47h4" />
+        </svg>
       ) : (
         <svg viewBox="0 0 72 72">
           <path d="M8 52h56M10 47c12-1 22-11 26-25M16 52c10-5 21-8 36-9" />

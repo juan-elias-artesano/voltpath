@@ -1394,7 +1394,7 @@ main,
 
 .tool-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(14px, 1.7vw, 23px);
 }
 
@@ -2256,6 +2256,12 @@ main,
   }
 }
 
+@media (max-width: 1240px) {
+  .tool-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 980px) {
   .main-nav {
     display: none;
@@ -2333,7 +2339,6 @@ main,
     margin-bottom: 25px;
   }
 
-  .tool-grid,
   .essay-grid {
     grid-template-columns: 1fr;
     gap: 16px;
@@ -2520,6 +2525,11 @@ main,
 
   .creed-item p {
     max-width: 30rem;
+  }
+
+  .tool-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 
   .tool-card {

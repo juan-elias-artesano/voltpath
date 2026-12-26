@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import { TOPICS } from "@voltpath/content-model";
 
 import EssayCard from "../components/EssayCard.astro";
+import StudioPromo from "../components/StudioPromo.astro";
 import ToolCard from "../components/ToolCard.astro";
 import { SITE } from "../data/site";
 import { TOOLS } from "../data/tools";
@@ -188,7 +189,7 @@ const selected = [...published]
         </div>
         <div class="section-heading__aside">
           <p class="section-lead">
-            Three free tools for the questions that come before a quote. Each keeps its
+            Four free tools for the questions that come before a quote. Each keeps its
             assumptions on the table and its workings in plain sight.
           </p>
           <p class="micro-note">Nothing leaves your browser. No account. No tracking.</p>
@@ -214,6 +215,8 @@ const selected = [...published]
           }
         </ul>
       </nav>
+
+      <StudioPromo />
     </div>
   </section>
 

@@ -28,6 +28,16 @@ export const TOOLS = [
     description:
       "Turn a generation estimate, self-consumption share and tariffs into a simple annual benefit and payback view.",
     eyebrow: "Generation + tariffs → years"
+  },
+  {
+    slug: "solar-panel-count-calculator",
+    path: "/tools/solar-panel-count-calculator/",
+    number: "04",
+    name: "Solar panel count calculator",
+    shortName: "Panel count",
+    description:
+      "Work out how many whole panels your target array needs, the actual capacity, roof area and an indicative string split.",
+    eyebrow: "Desired kWp → panels"
   }
 ] as const;
 

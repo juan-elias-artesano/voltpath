@@ -1,0 +1,63 @@
+---
+import NumberField from "./NumberField.astro";
+---
+
+<div class="calculator-layout" data-calculator-root>
+  <form class="calculator-card calculator-form" data-calculator="panel-count" novalidate>
+    <div class="calculator-card__head">
+      <h2>Your array</h2>
+      <span>Example values</span>
+    </div>
+    <div class="calc-fields">
+      <NumberField
+        name="targetKwp"
+        label="Desired array size"
+        unit="kWp"
+        value="6"
+        hint="The peak DC capacity you want, not your annual kWh use."
+      />
+      <NumberField
+        name="panelPowerW"
+        label="Panel rating"
+        unit="W"
+        value="450"
+        hint="The nameplate rating of one module from its datasheet."
+      />
+      <NumberField
+        name="panelAreaM2"
+        label="Panel area"
+        unit="m²"
+        value="1.9"
+        hint="Use the module's own area; roof space also needs access and fire-safety clearances."
+        wide
+      />
+    </div>
+    <div class="calculator-actions">
+      <button class="button button--primary" type="submit">
+        Count the panels <span class="button__arrow" aria-hidden="true">→</span>
+      </button>
+      <button class="button button--secondary" type="reset">Reset example</button>
+    </div>
+  </form>
+
+  <div class="calculator-result" data-result data-state="idle" aria-live="polite" aria-atomic="true">
+    <p class="calculator-result__label">Planning estimate</p>
+    <div class="calculator-result__primary" data-result-content hidden>
+      <strong data-result-primary>—</strong>
+      <span data-result-primary-label>For the nearest whole-panel array</span>
+    </div>
+    <dl class="result-rows" data-result-rows hidden>
+      <div><dt>Actual array</dt><dd data-result-row="actual">—</dd></div>
+      <div><dt>Panel area on the roof</dt><dd data-result-row="area">—</dd></div>
+      <div><dt>Indicative strings (panels each)</dt><dd data-result-row="strings">—</dd></div>
+    </dl>
+    <p class="calculator-result__empty" data-result-empty>
+      Enter your target array and panel rating. The result is a whole-panel count, not a roof
+      layout or a string design.
+    </p>
+  </div>
+</div>
+
+<script>
+  import "../scripts/calculator-client.ts";
+</script>

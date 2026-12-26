@@ -8,12 +8,12 @@ The public site is static. The editing engine is our own small Git-based publish
 
 ## What is in this repository
 
-- **Public website** — Astro static output with seven starter guides, four topic hubs, three working calculators, trust pages, RSS, sitemap and 404.
+- **Public website** — Astro static output with eight starter guides, four topic hubs, four working calculators plus the **Home Energy Studio** architecture planner, trust pages, RSS, sitemap and 404.
 - **Visual system** — “Electric Porcelain”: porcelain-blue canvas, ink-navy chapters, electric cobalt and antique gold; Bodoni Moda + Manrope; a responsive wordmark-only header that condenses into a navy bar on scroll; a restrained hero film medallion and a rare ambient electric veil.
 - **Own CMS Worker** — GitHub App login, signed owner sessions, typed content API, D1 drafts, R2 media, navigation and redirects.
 - **Admin SPA** — login/dashboard, article & page lists, Markdown editor with sanitised preview, draft/publish/discard, media library, navigation and redirect editors.
-- **Tests** — Vitest unit/API tests, Playwright public browser smoke suite, and a locally verified admin browser flow.
-- **Docs** — [architecture/design](docs/superpowers/specs/2026-12-25-voltpath-design.md), [implementation plan](docs/superpowers/plans/2026-12-25-voltpath-mvp.md), [Electric Porcelain design](docs/superpowers/specs/2026-12-25-electric-porcelain-design.md), [redesign plan](docs/superpowers/plans/2026-12-25-electric-porcelain-implementation.md), [deployment](docs/deployment.md), [pre-launch checklist](docs/prelaunch-checklist.md) and [preliminary niche validation](docs/research/2026-12-25-uk-validation.md).
+- **Tests** — Vitest unit/API tests, Playwright public browser tests (smoke, tool flows, Studio, responsive/reduced-motion checks), and a locally verified admin browser flow.
+- **Docs** — [architecture/design](docs/superpowers/specs/2026-12-25-voltpath-design.md), [implementation plan](docs/superpowers/plans/2026-12-25-voltpath-mvp.md), [Electric Porcelain design](docs/superpowers/specs/2026-12-25-electric-porcelain-design.md), [redesign plan](docs/superpowers/plans/2026-12-25-electric-porcelain-implementation.md), [Home Energy Studio design](docs/superpowers/specs/2026-12-26-home-energy-studio-design.md), [Studio plan](docs/superpowers/plans/2026-12-26-home-energy-studio-implementation.md), [UK partner research](docs/research/2026-12-26-uk-energy-partner-programmes.md), [deployment](docs/deployment.md), [pre-launch checklist](docs/prelaunch-checklist.md) and [preliminary niche validation](docs/research/2026-12-25-uk-validation.md).
 
 ## Architecture
 
@@ -36,16 +36,24 @@ admin.voltpath.co.uk ──► voltpath-cms Worker
 
 ### Visual system and motion
 
-Public pages use the **Electric Porcelain** design language: porcelain-blue light sections (`#F5F8FF` with `#D9E7FF` / `#C1D7FF` washes), deep ink-navy chapters (`#041134`), electric cobalt (`#002DFF`) for actions and antique metallic gold for hairlines and accent type. Headings use Bodoni Moda Variable; body, labels and controls use Manrope Variable. Tokens and shared homepage styles live in `apps/web/src/styles/global.css`; inner-page, calculator and prose styles live in `apps/web/src/styles/inner.css`.
+Public pages use the **Electric Porcelain** design language: porcelain-blue light sections (`#F5F8FF` with `#D9E7FF` / `#C1D7FF` washes), deep ink-navy chapters (`#041134`), electric cobalt (`#002DFF`) for actions and antique metallic gold for hairlines and accent type. Headings use Bodoni Moda Variable; body, labels and controls use Manrope Variable. Tokens and shared homepage styles live in `apps/web/src/styles/global.css`; inner-page, calculator and prose styles live in `apps/web/src/styles/inner.css`; Studio and promo styles live in `apps/web/src/styles/studio.css`.
 
-- **Brand wordmark:** `VoltPath` is one CamelCase word, rendered as real text. The header and footer have no pictorial icon. A CSS-only gold glint crosses the wordmark on load and about every 15 seconds. The favicon is a simplified gold bolt on navy.
+- **Brand wordmark:** `VoltPath` is one CamelCase word, rendered as real text. The header and footer have no pictorial icon. A CSS-only gold glint makes two short sweeps within each 15-second cycle. The favicon is a simplified gold bolt on navy.
 - **Header:** transparent at the top of the page; after 48 px of scroll it becomes a slim deep-navy bar with the light wordmark left and the menu right. The mobile menu remains a semantic `<details>` disclosure. The script is `apps/web/src/scripts/header.ts`.
 - **Hero film:** the selected mark loop is `apps/web/public/media/brand-film.mp4` (480 × 480, 2.83 s, H.264, 234 KB, no audio) with `brand-film-poster.webp` (19 KB). The source was the opening mark segment of user clip 01; raw clips are ignored in `images/`. Video is requested and played only at ≥760 px when `prefers-reduced-motion` is not set; mobile and reduced-motion visitors see the poster, and no video bytes are requested. See `apps/web/src/scripts/hero-motion.ts`.
-- **Ambient veil:** a fixed, pointer-transparent canvas behind content paints one low-opacity blue filament event about every 10.5–18 seconds for roughly one second. It is idle between events, clears when the tab is hidden, and stays off for reduced motion. See `apps/web/src/scripts/ambient.ts`.
+- **Ambient veil:** a fixed, pointer-transparent canvas behind content paints one low-opacity blue filament event every 10.5–18 seconds for roughly one second, with the first event a little sooner after load. It is idle between events, clears when the tab is hidden, and stays off for reduced motion. See `apps/web/src/scripts/ambient.ts`.
 - **Reduced motion:** every decorative animation and transition is explicitly disabled in `inner.css`; hero content is shown immediately. The editorial and calculator content remains fully usable.
 - **Admin:** the internal admin SPA is intentionally not restyled in this pass.
 
 The redesign specification and task plan are in [docs/superpowers/specs/2026-12-25-electric-porcelain-design.md](docs/superpowers/specs/2026-12-25-electric-porcelain-design.md) and [docs/superpowers/plans/2026-12-25-electric-porcelain-implementation.md](docs/superpowers/plans/2026-12-25-electric-porcelain-implementation.md). The visual exploration preview (ignored by Git while it is scratch work) is in `design-preview/`.
+
+### Tools, Studio and the whole-home case
+
+- **Solar panel count calculator** (`/tools/solar-panel-count-calculator/`) turns a target kWp, panel rating and module area into the nearest whole-panel count, actual array, roof area and a balanced indicative string split. Logic is in `apps/web/src/lib/solar-panels.ts`; the existing calculator client handles its form.
+- **Home Energy Studio** (`/tools/home-energy-studio/`) combines array, storage and an optional whole-home heating lens into a generated architecture sketch, metric cards and five-phase plan. Everything runs in the browser. Libraries: `apps/web/src/lib/home-energy-studio.ts`; UI: `components/HomeEnergyStudio.astro`; client: `scripts/studio-client.ts`.
+- **Whole-home heating lens:** uses annual gas ÷ boiler efficiency → heat delivered, then ÷ heat-pump SCoP → electricity; compares gas and heat-pump running cost on the user's tariffs. It excludes standing charges, capital cost, grants, hourly self-consumption, heat-loss design and hot-water changes and is labelled as a planning sketch, not a quote or electrical design.
+- **Editorial:** [solar payback is not the whole story](/guides/solar-payback-heat-pump-whole-home-uk/) explains that gas is cheaper per kWh than electricity, while heat pumps can compete through efficiency; it sets out the wider whole-home costs and the seasonal limits of solar. The simple payback calculator now carries a visible electricity-only caveat and links to this essay.
+- **Partner research:** [UK energy partner programme notes](docs/research/2026-12-26-uk-energy-partner-programmes.md) recommend a curated multi-brand model. No affiliate programme has been applied for or activated; the pre-launch affiliate disclosure remains accurate. Domain/deployment still pending.
 
 ## Local setup
 

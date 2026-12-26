@@ -41,6 +41,19 @@ const site = Astro.site ?? new URL("http://localhost:4321");
     </div>
   </header>
 
+  <div class="shell calculator-context">
+    <aside class="callout callout--note">
+      <strong>This is an electricity-only calculator</strong>
+      <p>
+        It does not model a gas boiler, a heat pump, hot-water changes or whole-home capital
+        costs. For the wider decision, read{" "}
+        <a href="/guides/solar-payback-heat-pump-whole-home-uk/">why simple solar payback is not the whole story</a>{" "}
+        — or sketch the whole system in our{" "}
+        <a href="/tools/home-energy-studio/">Home Energy Studio</a>.
+      </p>
+    </aside>
+  </div>
+
   <section class="shell" aria-label="Solar savings and payback calculator">
     <SolarPaybackCalculator />
     <div class="calculator-notes">
